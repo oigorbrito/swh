@@ -1,0 +1,5 @@
+# Expanded operational batch
+
+The selected original suites are UncommonRoute pytest, BlockRun npm run check and Autohand cargo test --locked. Dependencies are provisioned online inside Docker without provider credentials; test execution is externally network-isolated. No paid inference, training, or upstream patches. UncommonRoute model weights absent from the checkout/cache may block tests; report such a gap rather than substituting a classifier. Node image is tag-based and not fully pinned. Rust uses the upstream rust-toolchain.toml. BlockRun committed-dist parity, cross-platform Autohand CI, and trained-artifact provenance remain separate checks.
+
+Manifest observations: BlockRun declares zero runtime dependencies and four dev dependencies; UncommonRoute declares seven runtime dependencies; Autohand declares 18 runtime dependencies. All have lockfiles. Autohand uses Routes Attribution License, not MIT: preserve notices and commercial attribution conditions (source: pinned LICENSE). UncommonRoute published held-out economics are for the trained router; do not transfer the result to unverified artifacts. Results pending.
