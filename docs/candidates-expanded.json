@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "scope_note": "Preliminary source scopes, not runtime closures. GitHub metadata and pinned trees checked. No task quality or economic score assigned.",
+  "candidates": [
+    {
+      "name": "UncommonRoute",
+      "repository": "CommonstackAI/UncommonRoute",
+      "commit": "fdf7304834b5230f9073966e6219c469578736be",
+      "license_metadata": "MIT",
+      "category": "system",
+      "scope": "uncommon_route/",
+      "notes": "Python; uv.lock; tests; no Actions workflow found"
+    },
+    {
+      "name": "ACRouter",
+      "repository": "mdwoicke/llm-agent-as-a-router",
+      "commit": "e43839edb0d5d0a9feec2f7078019406ab4d64bd",
+      "license_metadata": "MIT",
+      "category": "system/research",
+      "scope": "src/",
+      "notes": "Repository self-identifies as official; artifact provenance pending; bundled integrations must be counted separately"
+    },
+    {
+      "name": "SkillOrchestra",
+      "repository": "jiayuww/SkillOrchestra",
+      "commit": "be0603bc29f4656a1c301c2a5d78dc6f1d7a5bd4",
+      "license_metadata": "Apache-2.0",
+      "category": "research",
+      "scope": "skillorchestra/",
+      "notes": "No standard package manifest identified; other routing/orchestration scopes pending"
+    },
+    {
+      "name": "xRouter",
+      "repository": "SalesforceAIResearch/xRouter",
+      "commit": "721800d504942bdd003f73892287aead282f2a7d",
+      "license_metadata": "Apache-2.0",
+      "category": "research",
+      "scope": "recipe/",
+      "notes": "Archived repository; vendored training framework; inference artifact audit pending"
+    },
+    {
+      "name": "vLLM Semantic Router",
+      "repository": "vllm-project/semantic-router",
+      "commit": "9f4fd91fe5de76ba90faabc5371be79eee6aa5c1",
+      "license_metadata": "Apache-2.0",
+      "category": "system",
+      "scope": "src/semantic-router/",
+      "notes": "Multi-component Go/Python/Rust repository; runtime closure pending"
+    },
+    {
+      "name": "AgentOpt",
+      "repository": "AgentOptimizer/agentopt",
+      "commit": "c462fd19fcd824dc8717fd98d97368746f61f55a",
+      "license_metadata": "Apache-2.0",
+      "category": "system",
+      "scope": "src/",
+      "notes": "Python manifest and tests; documentation workflow only"
+    },
+    {
+      "name": "Router-R1",
+      "repository": "ulab-uiuc/Router-R1",
+      "commit": "801a240e37701577907c32de27a548af4e6c4430",
+      "license_metadata": "Apache-2.0",
+      "category": "research",
+      "scope": "router_r1/",
+      "notes": "Training framework and weights need separate provenance checks"
+    },
+    {
+      "name": "BlockRun",
+      "repository": "BlockRunAI/router-core",
+      "commit": "d028fa3a849145a2904aea1607aa10470ec993ef",
+      "license_metadata": "MIT",
+      "category": "system",
+      "scope": "src/",
+      "notes": "TypeScript; package-lock; CI"
+    },
+    {
+      "name": "Autohand",
+      "repository": "autohandai/routes",
+      "commit": "4bb43bdeab13e3a8ceb140c446c5c7b5bd38accb",
+      "license_metadata": "NOASSERTION",
+      "category": "system",
+      "scope": "src/",
+      "notes": "Rust; Cargo.lock; CI; license text review required"
+    },
+    {
+      "name": "LLMRouter",
+      "repository": "ulab-uiuc/LLMRouter",
+      "commit": "f026119a18376596ea7254c20493ab5987ed0953",
+      "license_metadata": "MIT",
+      "category": "platform/research",
+      "scope": "llmrouter/",
+      "notes": "Multiple methods; identify method-level artifacts separately"
+    },
+    {
+      "name": "ORBIT",
+      "repository": "LAMDA-Model-Reuse/ORBIT",
+      "commit": "a037ec37ae31e8096246d8b0552e56f233b86a61",
+      "license_metadata": "MIT",
+      "category": "platform/research",
+      "scope": "methods/",
+      "notes": "Unified evaluation; method-level inventory pending"
+    }
+  ],
+  "unresolved": [
+    "Laya V2 (404 at previously reported URL)",
+    "SWE-Router",
+    "AgentRouter",
+    "EvoRoute",
+    "ProgRouter",
+    "TACIT-Switch",
+    "COMPASS",
+    "RouteFM",
+    "SAVERouter",
+    "KT-ModelRouter"
+  ],
+  "discovery_sources": [
+    "RouteMatrix",
+    "TwinRouterBench",
+    "CodeRouterBench",
+    "RouterArena",
+    "LLMRouterBench",
+    "LLMRouter",
+    "ORBIT",
+    "Awesome Agentic Routing",
+    "Awesome LLM Agent Orchestration"
+  ]
+}
