@@ -1,0 +1,45 @@
+name: expanded-candidate-tests
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/expanded-candidate-tests.yml'
+      - 'scripts/expanded_candidate_tests.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: uncommon
+            repo: CommonstackAI/UncommonRoute
+            sha: fdf7304834b5230f9073966e6219c469578736be
+          - name: blockrun
+            repo: BlockRunAI/router-core
+            sha: d028fa3a849145a2904aea1607aa10470ec993ef
+          - name: autohand
+            repo: autohandai/routes
+            sha: 4bb43bdeab13e3a8ceb140c446c5c7b5bd38accb
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned source
+        env:
+          REPO: ${{ matrix.repo }}
+          SHA: ${{ matrix.sha }}
+        run: |
+          git init "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags "https://github.com/$REPO.git" "$SHA"
+          test "$(git -C "$RUNNER_TEMP/upstream" rev-parse FETCH_HEAD)" = "$SHA"
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" archive "$SHA" | tar -x -C "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" ls-tree -r "$SHA" | wc -l
+      - name: Run isolated audit
+        env:
+          NAME: ${{ matrix.name }}
+        run: bash scripts/expanded_candidate_tests.sh "$NAME" "$RUNNER_TEMP/source"
