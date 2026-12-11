@@ -6,7 +6,7 @@ config="$(mktemp -d)"
 trap 'rm -rf "$config"' EXIT
 printf '# Include pinned original sources\n' > "$config/Dockerfile.dockerignore"
 case "$name" in
-  acrouter) install='true'; command='python scripts/run_acrouter_ood176.py --output-dir /tmp/replay && python -m unittest discover -s tests -p test_bundle_integrity.py -v' ;;
+  acrouter) install='pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install -r requirements.txt'; command='python scripts/run_acrouter_ood176.py --output-dir /tmp/replay && python -m unittest discover -s tests -p test_bundle_integrity.py -v' ;;
   saverouter) install='pip install ".[dev]"'; command='python -m pytest tests -v' ;;
   routefm) install='pip install huggingface_hub safetensors'; command='PYTHONPATH=src python -m unittest discover -s tests -v' ;;
   agentopt) install='pip install ".[dev]"'; command='python -m pytest tests/test_routing.py -v' ;;
