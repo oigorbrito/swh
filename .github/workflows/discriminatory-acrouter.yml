@@ -1,0 +1,26 @@
+name: discriminatory-acrouter
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/discriminatory-acrouter.yml'
+      - 'scripts/acrouter_counterexample.py'
+permissions:
+  contents: read
+jobs:
+  counterexample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch exact source
+        run: |
+          git init "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags https://github.com/mdwoicke/llm-agent-as-a-router.git e43839edb0d5d0a9feec2f7078019406ab4d64bd
+          test "$(git -C "$RUNNER_TEMP/upstream" rev-parse FETCH_HEAD)" = e43839edb0d5d0a9feec2f7078019406ab4d64bd
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/source"
+      - name: Execute original API counterexample offline
+        run: |
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 -v "$RUNNER_TEMP/source:/candidate:ro" -v "$PWD/scripts/acrouter_counterexample.py:/probe.py:ro" python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 python /probe.py /candidate
