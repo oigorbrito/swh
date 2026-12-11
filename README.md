@@ -21,7 +21,7 @@ These commands verify the repository template, not candidate performance.
 
 ## Bootstrap gaps
 
-Select a real license (see LICENSE-SELECT.md); verify repository rules and platform controls; enable Scorecard only with pinned actions when appropriate. Record observable facts in policy/project-state.json.
+SWH is licensed under MIT (see LICENSE). Verify repository rules and platform controls; enable Scorecard only with pinned actions when appropriate. Record observable facts in policy/project-state.json.
 
 ## Basic usage
 
