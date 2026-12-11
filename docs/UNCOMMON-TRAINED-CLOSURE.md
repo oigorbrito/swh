@@ -1,0 +1,7 @@
+# UncommonRoute trained closure — prepared
+
+Pinned upstream fdf7304834b5230f9073966e6219c469578736be. pyproject includes five v2 artifacts; router/api.py _ensure_v2_signals resolves data_dir()/v2_splits (paths.py defaults to ~/.uncommon-route or UNCOMMON_ROUTE_DATA_DIR). Original loader catches classifier/scaler/encoder errors and can degrade silently. Probe verifies five Git blob identities, emits SHA256, loads original classifier, scaler, index, labels and calibrator and executes classifier on a stored embedding plus synthetic metadata. It deliberately disables BGE encoder and does not claim full policy or runtime closure, task quality or dynamic benchmark identity. Pickles are only opened inside isolated test container. Existing lock gap remains explicit if fallback resolution used. No training or paid inference.
+
+Static ablation docs/paper_scores_v2_training_contribution.md: heldout 196 labels, trained exact-match 81.63 vs 61.22, estimated savings 49.47 vs 27.47, combined 77.04 vs 65.29; full 970 overlaps 621 training rows. These are static label/penalty metrics, not actual solved tasks. TwinRouterBench dynamic trained 75/$25.6595579424 vs fixed 74/$54.72827875; rule v0.6 73/$172.5628115. Dynamic artifact mapping not verified. Jiuwen submission issue 8 reports 79 solves, $59.1213125 traced + $0.5997 rejected calls; code not released with submission, discovery lead not adopted. vLLM GPQA 96% on 50 questions versus unmatched public reference scores is not agent-task paired evidence.
+
+No new quality PASS or winner. CI pending.
