@@ -40,7 +40,7 @@ EOF
     ;;
   switchyard)
     cat >"$dockerfile" <<'EOF'
-FROM rust:latest
+FROM rust:latest@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2
 WORKDIR /candidate
 COPY . .
 RUN rustc --version && cargo --version && cargo test -p switchyard-libsy --locked --no-run && cargo tree -p switchyard-libsy --locked -e normal
