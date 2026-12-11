@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "scope": "README method entries, not independent implementation or task evidence. Retain aliases until equivalence verified; fixed policies are baselines, not adaptive candidates.",
+  "sources": [
+    {
+      "repository": "ulab-uiuc/LLMRouter",
+      "commit": "f026119a18376596ea7254c20493ab5987ed0953",
+      "methods": [
+        "knnrouter",
+        "svmrouter",
+        "mlprouter",
+        "racerrouter",
+        "mfrouter",
+        "elorouter",
+        "routerdc",
+        "automix",
+        "hybrid_llm",
+        "graphrouter",
+        "causallm_router",
+        "smallest_llm",
+        "largest_llm",
+        "router_r1",
+        "tsrouter",
+        "gmtrouter",
+        "personalizedrouter",
+        "knnmultiroundrouter",
+        "llmmultiroundrouter",
+        "mhlc"
+      ]
+    },
+    {
+      "repository": "LAMDA-Model-Reuse/ORBIT",
+      "commit": "a037ec37ae31e8096246d8b0552e56f233b86a61",
+      "methods": [
+        "Avengers",
+        "Avengers-Pro",
+        "EmbedLLM",
+        "Eagle",
+        "EquiRouter",
+        "GraphRouter",
+        "HybridLLM",
+        "kNN",
+        "MLPRouter",
+        "SVMRouter",
+        "MIRT",
+        "NIRT",
+        "ModelSAT",
+        "OmniRouter",
+        "RM-Classification",
+        "RM-Interval",
+        "RM-Softmax",
+        "RouteLLM-BERT",
+        "RouteLLM-MF",
+        "RouteLLM-SWRanking",
+        "RouterDC",
+        "TRouter",
+        "UniRoute",
+        "InferenceDynamics",
+        "ProfileRouter",
+        "CarrotRouter",
+        "EARAMRouter",
+        "RouteFM",
+        "SAVERouter"
+      ]
+    }
+  ],
+  "likely_overlaps": [
+    [
+      "knnrouter",
+      "kNN"
+    ],
+    [
+      "svmrouter",
+      "SVMRouter"
+    ],
+    [
+      "mlprouter",
+      "MLPRouter"
+    ],
+    [
+      "graphrouter",
+      "GraphRouter"
+    ],
+    [
+      "hybrid_llm",
+      "HybridLLM"
+    ],
+    [
+      "routerdc",
+      "RouterDC"
+    ],
+    [
+      "mfrouter",
+      "RouteLLM-MF (verify equivalence)"
+    ]
+  ],
+  "priority": [
+    "knnmultiroundrouter",
+    "llmmultiroundrouter",
+    "mhlc",
+    "router_r1",
+    "RouteFM",
+    "SAVERouter",
+    "RouteLLM",
+    "CARROT",
+    "GraphRouter",
+    "RouteProfile"
+  ]
+}

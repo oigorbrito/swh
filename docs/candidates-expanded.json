@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope_note": "Preliminary source scopes, not runtime closures. GitHub metadata and pinned trees checked. No task quality or economic score assigned.",
+  "scope_note": "Original eleven expanded candidates: metadata and pinned recursive trees checked. Six later additions: metadata and commit verified only. No task quality or economic score assigned.",
   "candidates": [
     {
       "name": "UncommonRoute",
@@ -54,7 +54,7 @@
       "license_metadata": "Apache-2.0",
       "category": "system",
       "scope": "src/",
-      "notes": "Python manifest and tests; documentation workflow only"
+      "notes": "Python manifest and tests; documentation workflow only; README distinguishes configuration selection from runtime routing under development."
     },
     {
       "name": "Router-R1",
@@ -81,7 +81,7 @@
       "license_metadata": "NOASSERTION",
       "category": "system",
       "scope": "src/",
-      "notes": "Rust; Cargo.lock; CI; license text review required"
+      "notes": "Rust; Cargo.lock; CI; pinned Routes Attribution License reviewed; preserve attribution conditions."
     },
     {
       "name": "LLMRouter",
@@ -100,6 +100,60 @@
       "category": "platform/research",
       "scope": "methods/",
       "notes": "Unified evaluation; method-level inventory pending"
+    },
+    {
+      "name": "RouteFM",
+      "repository": "LAMDA-Model-Reuse/RouteFM",
+      "commit": "3e23c7d903f7d7e1b943d0c867fadfdb3eb23eb1",
+      "license_metadata": "Apache-2.0",
+      "category": "research/system pending triage",
+      "scope": null,
+      "notes": "Repository metadata and commit verified; recursive tree, artifact and runtime scope audit pending"
+    },
+    {
+      "name": "SAVERouter",
+      "repository": "LAMDA-Model-Reuse/SaveRouter",
+      "commit": "95532ccce659377d2aa1a651c9908ec631c385b5",
+      "license_metadata": "MIT",
+      "category": "research/system pending triage",
+      "scope": null,
+      "notes": "Repository metadata and commit verified; recursive tree, artifact and runtime scope audit pending"
+    },
+    {
+      "name": "RouteProfile",
+      "repository": "ulab-uiuc/RouteProfile",
+      "commit": "618c7a4b35a07f8c7d04dbff77073fe0bc40114f",
+      "license_metadata": "MIT",
+      "category": "research/system pending triage",
+      "scope": null,
+      "notes": "Repository metadata and commit verified; recursive tree, artifact and runtime scope audit pending"
+    },
+    {
+      "name": "CARROT",
+      "repository": "somerstep/CARROT",
+      "commit": "970436bbae122eb8fe8f0a4e902ec26ebe0b6f6d",
+      "license_metadata": null,
+      "category": "research/system pending triage",
+      "scope": null,
+      "notes": "Repository metadata and commit verified; recursive tree, artifact and runtime scope audit pending"
+    },
+    {
+      "name": "RouteLLM",
+      "repository": "lm-sys/RouteLLM",
+      "commit": "0b64fdafe049e596a3f5657c219329f24af24198",
+      "license_metadata": "Apache-2.0",
+      "category": "research/system pending triage",
+      "scope": null,
+      "notes": "Repository metadata and commit verified; recursive tree, artifact and runtime scope audit pending"
+    },
+    {
+      "name": "GraphRouter",
+      "repository": "ulab-uiuc/GraphRouter",
+      "commit": "0edfb8758d45acd93c8029354867ffb49bb8a97f",
+      "license_metadata": "MIT",
+      "category": "research/system pending triage",
+      "scope": null,
+      "notes": "Repository metadata and commit verified; recursive tree, artifact and runtime scope audit pending"
     }
   ],
   "unresolved": [
@@ -110,8 +164,6 @@
     "ProgRouter",
     "TACIT-Switch",
     "COMPASS",
-    "RouteFM",
-    "SAVERouter",
     "KT-ModelRouter"
   ],
   "discovery_sources": [
