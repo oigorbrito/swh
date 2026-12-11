@@ -11,14 +11,14 @@ case "$name" in
 FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 WORKDIR /candidate
 COPY . .
-RUN python -m pip install --no-cache-dir uv==0.12.6 && uv sync --locked --extra dev && uv pip freeze
+RUN python -m pip install --no-cache-dir uv==0.12.6 && (uv sync --locked --extra dev || (echo 'GAP: upstream lock rejected; separate fresh resolution for functional test only' && cp uv.lock /tmp/original-uv.lock && uv sync --extra dev && sha256sum /tmp/original-uv.lock uv.lock)) && uv pip freeze
 ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
 CMD [".venv/bin/python","-m","pytest","tests","-v"]
 EOF
     ;;
   blockrun)
     cat > "$config/Dockerfile" <<'EOF'
-FROM node:22-bookworm-slim
+FROM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
 WORKDIR /candidate
 COPY . .
 RUN node --version && npm --version && npm ci && npm ls --omit=dev
