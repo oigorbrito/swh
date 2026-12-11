@@ -1,0 +1,64 @@
+name: fourth-candidate-tests
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fourth-candidate-tests.yml'
+      - 'scripts/fourth_candidate_tests.sh'
+      - 'scripts/fourth_candidate_probe.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: orbit
+            repo: LAMDA-Model-Reuse/ORBIT
+            sha: a037ec37ae31e8096246d8b0552e56f233b86a61
+          - name: routeprofile
+            repo: ulab-uiuc/RouteProfile
+            sha: 618c7a4b35a07f8c7d04dbff77073fe0bc40114f
+          - name: semantic
+            repo: vllm-project/semantic-router
+            sha: 9f4fd91fe5de76ba90faabc5371be79eee6aa5c1
+          - name: routellm
+            repo: lm-sys/RouteLLM
+            sha: 0b64fdafe049e596a3f5657c219329f24af24198
+          - name: carrot
+            repo: somerstep/CARROT
+            sha: 970436bbae122eb8fe8f0a4e902ec26ebe0b6f6d
+          - name: graphrouter
+            repo: ulab-uiuc/GraphRouter
+            sha: 0edfb8758d45acd93c8029354867ffb49bb8a97f
+          - name: routerr1
+            repo: ulab-uiuc/Router-R1
+            sha: 801a240e37701577907c32de27a548af4e6c4430
+          - name: skillorchestra
+            repo: jiayuww/SkillOrchestra
+            sha: be0603bc29f4656a1c301c2a5d78dc6f1d7a5bd4
+          - name: xrouter
+            repo: SalesforceAIResearch/xRouter
+            sha: 721800d504942bdd003f73892287aead282f2a7d
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned source
+        env:
+          REPO: ${{ matrix.repo }}
+          SHA: ${{ matrix.sha }}
+        run: |
+          git init "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags "https://github.com/$REPO.git" "$SHA"
+          test "$(git -C "$RUNNER_TEMP/upstream" rev-parse FETCH_HEAD)" = "$SHA"
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" archive "$SHA" | tar -x -C "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" ls-tree -r "$SHA" | wc -l
+      - name: Run isolated audit
+        env:
+          NAME: ${{ matrix.name }}
+        run: bash scripts/fourth_candidate_tests.sh "$NAME" "$RUNNER_TEMP/source"
