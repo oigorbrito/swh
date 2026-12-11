@@ -17,7 +17,7 @@ EOF
     ;;
   semantic)
     cat > "$cfg/Dockerfile" <<'EOF'
-FROM golang:1.25
+FROM golang:1.25@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80
 WORKDIR /candidate
 COPY . .
 WORKDIR /candidate/src/semantic-router
