@@ -6,7 +6,7 @@ config="$(mktemp -d)"
 trap 'rm -rf "$config"' EXIT
 printf '# Include original source\n' > "$config/Dockerfile.dockerignore"
 case "$name" in
-  orbit) install='pip install numpy'; command='python -m unittest discover -s tests -p test_metrics.py -v' ;;
+  orbit) install='apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/* && pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchvision==0.23.0 && pip install -r requirements-ci.txt'; command='python -m unittest discover -s tests -p test_metrics.py -v' ;;
   routeprofile) install='pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install ".[dev]"'; command='python -m pytest tests/test_imports.py -v' ;;
   semantic) install='pip install pytest'; command='python -m pytest bench/test_agent_session_replay.py -v' ;;
   routellm) install='true'; command='python /audit/probe.py routellm' ;;
