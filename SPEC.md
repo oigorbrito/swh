@@ -8,7 +8,7 @@ Select and adopt an existing LLM routing system that balances economic efficienc
 
 ## Scope and discovery
 
-Candidate count is open. Integrated agent harnesses, proxies, libraries, cascades, orchestrators and learned decision models are eligible. No predetermined programming language, architecture, model, provider or integration style. Discover systematically through benchmarks, papers, surveys and original repositories; stop discovery only at documented saturation of relevant sources, not an arbitrary count. Classify research-only artifacts and benchmark platforms separately from adoptable implementations; revisit when evidence warrants. Include fixed-model policies as baselines, including the possibility that routing offers no benefit in a given workload.
+Candidate count is open. Integrated agent harnesses, proxies, libraries, cascades, orchestrators and learned decision models are eligible. No predetermined programming language, architecture, model, provider or integration style. Discover systematically through benchmarks, papers, surveys and original repositories; stop discovery only at documented saturation of relevant sources, not an arbitrary count. Classify research-only artifacts and benchmark platforms separately from adoptable implementations; revisit when evidence warrants. Include fixed-model policies as baselines and eligible final adoption outcomes, including the possibility that routing offers no benefit in a given workload. Compare fixed inexpensive and strong models against routing; record applicable checks without silently changing scoring weights.
 
 ## Normative evaluation
 
