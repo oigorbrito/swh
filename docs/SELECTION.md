@@ -15,7 +15,7 @@ Select an existing system, not design a replacement. Native integrated harnesses
 
 ## Evidence semantics
 
-Use AGENTS.md statuses for applicable checks. External CI success does not imply independently executed tests. Missing evidence is not PASS. Do not invent weights or a total ranking when comparisons are incomplete.
+Use AGENTS.md statuses for applicable checks. External CI success does not imply independently executed tests. Missing evidence is not PASS. Use the owner-approved weights in [SCORING.md](SCORING.md). Do not invent criterion scores or a total ranking when evidence is incomplete.
 
 ## Constraints
 

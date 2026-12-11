@@ -22,3 +22,15 @@ Before modifying code or documentation:
 8. Do not add any security, release, architecture, or compliance claim without versioned or externally verifiable supporting evidence.
 9. Prefer the smallest change that closes a documented gap. Do not add controls for appearance only.
 10. After material project changes, rerun the harness and tests.
+
+## SWH-specific operating instructions
+
+Before any SWH selection or adoption work, also read [SPEC.md](SPEC.md), [docs/SELECTION.md](docs/SELECTION.md), [docs/SCORING.md](docs/SCORING.md), and the applicable evidence records. SPEC defines the objective and constraints; SCORING is the canonical selection rubric; SELECTION defines the investigation procedure. Do not silently resolve conflicts by changing owner-approved decisions.
+
+- Work autonomously in substantive blocks. Continue independent authorized work around nonblocking gaps; record blockers, assumptions, and evidence at meaningful gates. Ask only when an indispensable decision or authorization is missing.
+- Search broadly using scientific benchmarks and literature. Candidate count is unlimited; no language, architecture, provider, harness, or model preference may predetermine selection. Deduplicate equivalent implementations and distinguish deployable systems, research methods, and evaluation platforms.
+- Adopt existing original implementations first; do not build a replacement router or automatically import RMH code. Pin upstream snapshots and verify artifacts, dependencies, interfaces, licenses, and original tests.
+- Apply the owner-approved rubric and non-compensatory quality gate in SCORING uniformly. Do not alter weights, fabricate missing scores, conflate unit tests with task quality, or declare a winner from incomparable or incomplete evidence. Report sensitivity and uncertainty.
+- Prefer published benchmark evidence and reproducible offline evaluation. Separate actual execution, replay, simulation, and author claims. Include fixed-model baselines and cost of classification, retries, and cache.
+- No paid inference, paid compute, training, deployment, or merge without explicit owner authorization. Use branches and PRs; preserve upstream behavior and third-party license notices. Isolate untrusted candidate execution without provider credentials, and restrict external network access during tests.
+- Do not mark a gate complete without evidence appropriate to that gate. Report canonical harness/test results and distinguish local execution from hosted CI. If no defensible winner can be established, report the gap rather than forcing a choice.
