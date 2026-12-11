@@ -21,7 +21,13 @@ class BootstrapTests(unittest.TestCase):
     def test_update_readme_replaces_template_placeholders(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_readme = Path(tmpdir) / "README.md"
-            tmp_readme.write_text((ROOT / "README.md").read_text(encoding="utf-8"), encoding="utf-8")
+            tmp_readme.write_text(
+                "# Evidence-Driven Repository Template\n\n"
+                "## Project purpose\n\n"
+                "**STATUS: UNDEFINED**\n\n"
+                "Describe the project here before implementation is considered established.\n",
+                encoding="utf-8",
+            )
 
             original_readme = b.README_FILE
             try:
@@ -34,6 +40,19 @@ class BootstrapTests(unittest.TestCase):
             self.assertTrue(updated.startswith("# my-service\n"))
             self.assertIn("Minimal HTTP service.", updated)
             self.assertNotIn("**STATUS: UNDEFINED**", updated)
+
+    def test_update_readme_preserves_initialized_project(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_readme = Path(tmpdir) / "README.md"
+            original = "# SWH\n\n## Project purpose\n\nExisting project purpose.\n"
+            tmp_readme.write_text(original, encoding="utf-8")
+            original_readme = b.README_FILE
+            try:
+                b.README_FILE = tmp_readme
+                b.update_readme("another-project", "Another purpose.")
+            finally:
+                b.README_FILE = original_readme
+            self.assertEqual(tmp_readme.read_text(encoding="utf-8"), original)
 
     def test_update_project_state_updates_notes(self):
         with tempfile.TemporaryDirectory() as tmpdir:

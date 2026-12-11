@@ -1,15 +1,14 @@
-# Evidence-Driven Repository Template
+# SWH — LLM routing system selection
 
-This repository is a **starter harness**, not a claim of maturity or compliance.
+SWH is an independent exploratory project to select an existing functional LLM routing system, adopt it, and customize only where evidence justifies it. It is not a new router implementation or a claim of maturity or compliance.
 
-Its goal is to start any new repository (regardless of language or stack) with:
+Adopt before building; reuse before reimplementing; simplify before adding; measure before deciding.
 
-- versioned engineering instructions and evidence rules;
-- a minimal executable verification command;
-- machine-readable project state;
-- explicit maturity/release triggers;
-- fail-closed reporting (`PASS`, `GAP`, `UNKNOWN_EXTERNAL`, `NOT_APPLICABLE`);
-- a clear path to stronger controls as externally defined requirements become applicable.
+## Project purpose
+
+Compare JevAgentHarness, NVIDIA Switchyard, GH-AW Router and Microsoft Amplifier Routing Matrix without predetermined architecture, language, harness, provider or model preferences. Preserve the original systems during evaluation. No paid inference or training without explicit authorization.
+
+See [selection protocol](docs/SELECTION.md), [evidence](docs/EVIDENCE.md), [architecture](docs/ARCHITECTURE.md) and [maturity](docs/MATURITY.md).
 
 ## Canonical verification
 
@@ -18,55 +17,22 @@ python scripts/harness.py
 python -m unittest discover -s tests -v
 ```
 
-## First-use checklist
+These commands verify the repository template, not candidate performance.
 
-Run the interactive bootstrap script:
+## Bootstrap gaps
 
-```bash
-python scripts/bootstrap.py
-```
-
-Or complete these steps manually:
-1. Replace the project name and purpose below.
-2. Choose a real license and save it as `LICENSE` (see `LICENSE-SELECT.md`).
-3. Update `policy/project-state.json` with observable facts only.
-4. Implement the project (e.g., in `src/`, `app/`, or `lib/`) and stack-specific tests (in `tests/` or equivalent).
-5. Configure GitHub Repository Rules / branch protection outside the repository.
-6. Enable OpenSSF Scorecard using `.github/workflows/scorecard.yml.example` after pinning every action to an exact commit SHA.
-
-## Project purpose
-
-**STATUS: UNDEFINED**
-
-Describe the project here before implementation is considered established.
+SWH is licensed under MIT (see LICENSE). Verify repository rules and platform controls; enable Scorecard only with pinned actions when appropriate. Record observable facts in policy/project-state.json.
 
 ## Basic usage
 
 **STATUS: NOT_RELEASED**
 
-Before the first official release, replace this section with installation, configuration, and basic usage instructions.
+No routing implementation selected or released.
 
 ## Defect reporting
 
-Use GitHub Issues for non-sensitive defects. Security vulnerabilities must follow `SECURITY.md`.
+Use GitHub Issues for non-sensitive defects. Follow SECURITY.md for security reports.
 
 ## Maturity semantics
 
-`product_stage` in `policy/project-state.json` is informational only. Terms like `MVP` are **not** treated as proof of an OpenSSF maturity level.
-
-The normative security maturity target is `osps_target_level`, and every promotion must be backed by observable evidence. See `docs/MATURITY.md`.
-
----
-
-<details>
-<summary>Versão resumida em Português (PT-BR)</summary>
-
-Este repositório é um **harness inicial** agnóstico de stack, não uma afirmação de maturidade ou conformidade.
-
-- **Verificação canônica:** `python scripts/harness.py` e `python -m unittest discover -s tests -v`
-- **Setup inicial:** `python scripts/bootstrap.py`
-- **Regra de evidência:** `IMPLEMENTED != EXECUTED, EXECUTED != VERIFIED` (consulte `AGENTS.md`).
-- **Estados:** `PASS`, `GAP`, `UNKNOWN_EXTERNAL`, `NOT_APPLICABLE`.
-- **Maturidade:** `product_stage` é apenas descritivo; o alvo normativo é `osps_target_level` em `policy/project-state.json` (consulte `docs/MATURITY.md`).
-
-</details>
+Product stage is descriptive, not OSPS maturity evidence. See AGENTS.md and docs/MATURITY.md. IMPLEMENTED != EXECUTED, EXECUTED != VERIFIED.
