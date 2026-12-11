@@ -19,4 +19,4 @@ Use AGENTS.md statuses for applicable checks. External CI success does not imply
 
 ## Constraints
 
-No paid inference, training, deployment or merge without explicit authorization. No automatic reuse of RMH. Do not build a new router before selection. Prefer a small, reproducible evaluation over a new framework.
+No paid inference, training or deployment without explicit authorization. Validated SWH merges are authorized by the owner (2026-12-11), subject to AGENTS.md and SPEC.md. No automatic reuse of RMH. Do not build a new router before selection. Prefer a small, reproducible evaluation over a new framework.

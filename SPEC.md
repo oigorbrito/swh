@@ -16,7 +16,7 @@ Candidate count is open. Integrated agent harnesses, proxies, libraries, cascade
 
 ## Operational constraints
 
-Work autonomously in substantive blocks; defer nonblocking gaps and continue authorized work. No paid inference, paid compute, training, deployment or merge without explicit owner authorization. Use branches and PRs. Prefer original published artifacts and offline tests; preserve licenses and isolate upstream code execution without provider secrets. The SWH repository uses MIT; incorporated components retain applicable upstream terms. Do not select a winner solely on code size or feature count.
+Work autonomously in substantive blocks; defer nonblocking gaps and continue authorized work. No paid inference, paid compute, training or deployment without explicit owner authorization. The owner authorized validated SWH merges on 2026-12-11; require green applicable CI, reviewed evidence and no conflicts. Use branches and PRs. Prefer original published artifacts and offline tests; preserve licenses and isolate upstream code execution without provider secrets. The SWH repository uses MIT; incorporated components retain applicable upstream terms. Do not select a winner solely on code size or feature count.
 
 ## Acceptance and completion gates
 
