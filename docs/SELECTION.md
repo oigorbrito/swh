@@ -1,0 +1,22 @@
+# Selection protocol
+
+## Goal
+
+Select an existing system, not design a replacement. Native integrated harnesses and independent routers are both eligible.
+
+## Gates
+
+1. Pin upstream commits and inventory source, dependencies, assets and licenses.
+2. Measure physical LOC and code-only LOC separately, by runtime, test, research and tooling scope. Report dependency closure, integration surface and required modifications; do not equate bytes with LOC.
+3. Run original tests in isolated environments without credentials or paid inference; inspect upstream CI separately. Record exact commands, versions, exit status, logs and exclusions. Review scripts before execution; use no secrets, read-only tokens and restricted network during tests.
+4. Exercise supported decision paths with existing fixtures or simulated providers where possible. Assess fallback, session isolation, cache behavior, failure handling and observability; mark unsupported or blocked cases explicitly.
+5. Compare published economics: CPA = total cost / correctly solved tasks, resolution, latency, tokens and decision overhead. Distinguish real execution, replay and simulation. Compare only matched tasks, models, harnesses, tariffs, reasoning settings and verification protocols; disclose uncertainty. No new paid quality benchmark.
+6. Select a defensible base only after reviewing evidence. Preserve original behavior first; customize selectively afterward.
+
+## Evidence semantics
+
+Use AGENTS.md statuses for applicable checks. External CI success does not imply independently executed tests. Missing evidence is not PASS. Do not invent weights or a total ranking when comparisons are incomplete.
+
+## Constraints
+
+No paid inference, training, deployment or merge without explicit authorization. No automatic reuse of RMH. Do not build a new router before selection. Prefer a small, reproducible evaluation over a new framework.

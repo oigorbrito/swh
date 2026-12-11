@@ -2,37 +2,26 @@
 
 **STATUS: PROVISIONAL**
 
-This file starts intentionally small. It must describe the observed architecture, not the intended architecture.
-
 ## Purpose
 
-TBD.
+Select and adopt an existing LLM routing system based on technical and economic evidence.
 
-## System boundary
+## Observed system boundary
 
-TBD.
+Only the repository template and selection documentation exist. No routing runtime, adapter, provider or harness has been selected.
 
-## Components
+## Components, external interfaces, data flow and trust boundaries
 
-None established yet.
-
-## External interfaces
-
-None established yet.
-
-## Data flow
-
-Not yet established.
-
-## Security-relevant trust boundaries
-
-Not yet established.
+No product components or interfaces established. Candidate repositories are external evaluation subjects, not runtime dependencies.
 
 ## Invariants
 
-- Documentation must not claim the existence of components or controls that do not exist.
-- Architecture changes that modify interfaces, trust boundaries, build/release behavior, or dependency topology must update this document.
+- Documentation must not claim components or controls that do not exist.
+- Architecture changes affecting interfaces, trust boundaries, build/release behavior or dependencies must update this document.
+- No architecture or stack is preferred in advance.
+- Preserve original upstream behavior before considering modifications.
+- No paid inference or training without explicit authorization.
 
 ## Decision log
 
-Record material architectural decisions in version control, here or in dedicated ADR files when the number/complexity of decisions warrants it.
+2026-12-10: defer architecture selection until comparative evidence is reviewed. SWH is independent of RMH; no automatic code import.
