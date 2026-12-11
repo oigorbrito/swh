@@ -2,12 +2,16 @@
 set -euo pipefail
 name="$1"
 source_dir="$2"
-dockerfile="$(mktemp)"
-trap 'rm -f "$dockerfile"' EXIT
+build_config="$(mktemp -d)"
+trap 'rm -rf "$build_config"' EXIT
+dockerfile="$build_config/Dockerfile"
+# Override upstream production-only .dockerignore for the audit build.
+# Dockerfile-specific ignore rules take precedence over context rules.
+printf '# Include original manifests and test files\n' > "$dockerfile.dockerignore"
 case "$name" in
   jev)
     cat >"$dockerfile" <<'EOF'
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 WORKDIR /candidate
 COPY . .
 RUN python -m pip install --no-cache-dir '.[dev]' && python -m pip freeze
@@ -16,7 +20,7 @@ EOF
     ;;
   gh-aw)
     cat >"$dockerfile" <<'EOF'
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 WORKDIR /candidate
 COPY . .
 RUN python -m pip install --no-cache-dir uv==0.12.6 && uv sync --locked --dev && uv pip freeze
@@ -25,7 +29,7 @@ EOF
     ;;
   amplifier)
     cat >"$dockerfile" <<'EOF'
-FROM python:3.12-slim
+FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /candidate
 COPY . .
