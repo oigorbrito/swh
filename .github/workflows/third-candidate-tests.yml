@@ -1,0 +1,51 @@
+name: third-candidate-tests
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/third-candidate-tests.yml'
+      - 'scripts/third_candidate_tests.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: acrouter
+            repo: mdwoicke/llm-agent-as-a-router
+            sha: e43839edb0d5d0a9feec2f7078019406ab4d64bd
+          - name: saverouter
+            repo: LAMDA-Model-Reuse/SaveRouter
+            sha: 95532ccce659377d2aa1a651c9908ec631c385b5
+          - name: routefm
+            repo: LAMDA-Model-Reuse/RouteFM
+            sha: 3e23c7d903f7d7e1b943d0c867fadfdb3eb23eb1
+          - name: agentopt
+            repo: AgentOptimizer/agentopt
+            sha: c462fd19fcd824dc8717fd98d97368746f61f55a
+          - name: llmrouter
+            repo: ulab-uiuc/LLMRouter
+            sha: f026119a18376596ea7254c20493ab5987ed0953
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned source
+        env:
+          REPO: ${{ matrix.repo }}
+          SHA: ${{ matrix.sha }}
+        run: |
+          git init "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags "https://github.com/$REPO.git" "$SHA"
+          test "$(git -C "$RUNNER_TEMP/upstream" rev-parse FETCH_HEAD)" = "$SHA"
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" archive "$SHA" | tar -x -C "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" ls-tree -r "$SHA" | wc -l
+      - name: Run isolated audit
+        env:
+          NAME: ${{ matrix.name }}
+        run: bash scripts/third_candidate_tests.sh "$NAME" "$RUNNER_TEMP/source"
