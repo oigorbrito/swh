@@ -1,0 +1,50 @@
+name: candidate-source-audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_candidates.py'
+      - '.github/workflows/candidate-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: jev
+            repo: JevAgentHarness/JevAgentHarness
+            sha: f2932199e1ef1d9f089b51d39430c87be0f560b5
+          - name: switchyard
+            repo: NVIDIA-NeMo/Switchyard
+            sha: f4ecad910e0a6889870ae638f1f7964566729d65
+          - name: gh-aw
+            repo: githubnext/gh-aw-router
+            sha: b0fe002cb3379af68cc28a7310c7e452ff86c22b
+          - name: amplifier
+            repo: microsoft/amplifier-bundle-routing-matrix
+            sha: 2d25dd3ac991790f0ac912a0eb5e5c3e14bb0dcd
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned source without checkout or upstream execution
+        env:
+          REPO: ${{ matrix.repo }}
+          SHA: ${{ matrix.sha }}
+        run: |
+          git init "$RUNNER_TEMP/candidate"
+          git -C "$RUNNER_TEMP/candidate" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags "https://github.com/$REPO.git" "$SHA"
+          git -C "$RUNNER_TEMP/candidate" update-ref HEAD "$SHA"
+      - name: Measure source blobs
+        env:
+          NAME: ${{ matrix.name }}
+        run: python scripts/audit_candidates.py "$NAME" "$RUNNER_TEMP/candidate"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inventory-${{ matrix.name }}
+          path: audit-results/*.json
+          retention-days: 30
