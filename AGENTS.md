@@ -36,3 +36,5 @@ Before any SWH selection or adoption work, also read [SPEC.md](SPEC.md), [docs/S
 - Do not mark a gate complete without evidence appropriate to that gate. Report canonical harness/test results and distinguish local execution from hosted CI. If no defensible winner can be established, report the gap rather than forcing a choice.
 
 - Owner direction 2026-12-11: prioritize discriminatory tests and explicit falsification hypotheses over generic test counts; apply [docs/DISCRIMINATORY-EVALUATION.md](docs/DISCRIMINATORY-EVALUATION.md). Preserve SCORING.md and distinguish concrete failure from missing evidence.
+
+- Owner direction 2026-12-12: local, remote and hybrid routing are equally eligible; account for all decision and inference costs. External architecture eligibility does not authorize spend.
