@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Select and adopt an existing LLM routing system based on technical and economic evidence.
+Select and adopt an existing complete agent execution architecture based on technical and economic evidence; fixed harnesses, external routers, native routing, cascades and hybrids are equally eligible.
 
 ## Observed system boundary
 
