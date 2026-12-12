@@ -2,7 +2,7 @@
 
 ## Goal
 
-Select an existing system, not design a replacement. Native integrated harnesses and independent routers are both eligible.
+Select an existing complete execution system, not design a replacement. Fixed harnesses, external router + harness combinations, native routing harnesses, cascades and hybrids are eligible. Treat underlying models as experimental controls. Use [ARCHITECTURE-COMPARISON.md](ARCHITECTURE-COMPARISON.md) to separate architectural contrasts and avoid model-selection drift.
 
 ## Gates
 

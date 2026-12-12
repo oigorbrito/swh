@@ -38,3 +38,5 @@ Before any SWH selection or adoption work, also read [SPEC.md](SPEC.md), [docs/S
 - Owner direction 2026-12-11: prioritize discriminatory tests and explicit falsification hypotheses over generic test counts; apply [docs/DISCRIMINATORY-EVALUATION.md](docs/DISCRIMINATORY-EVALUATION.md). Preserve SCORING.md and distinguish concrete failure from missing evidence.
 
 - Owner direction 2026-12-12: local, remote and hybrid routing are equally eligible; account for all decision and inference costs. External architecture eligibility does not authorize spend.
+
+- Owner clarification 2026-12-12: the research object is the complete task execution architecture: fixed-model harness, external router + harness, native routing harness, model cascade, or hybrid. Models are experimental controls, not selection candidates. Investigate internal models and checkpoints only when required to establish architecture identity, adoption feasibility or all-in cost. Prioritize architecture-level discriminatory evidence in [docs/ARCHITECTURE-COMPARISON.md](docs/ARCHITECTURE-COMPARISON.md).
