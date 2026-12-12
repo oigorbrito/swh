@@ -44,3 +44,7 @@ Use the official weight vector [35,25,15,10,10,5] and 12 one-at-a-time variants.
 - UK Green Book supplementary MCDA guidance: https://www.gov.uk/government/publications/green-book-supplementary-guidance-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases
 - JevAgentHarness protocol: https://github.com/JevAgentHarness/JevAgentHarness/blob/f2932199e1ef1d9f089b51d39430c87be0f560b5/bench/PROTOCOL.md
 - RouteLLM evaluation: https://github.com/lm-sys/RouteLLM
+
+## Complementary cross-benchmark screening
+
+Owner approval 2026-12-12: baseline-relative comparisons across studies are permitted as complementary evidence when a common benchmark is unavailable. See [RELATIVE-CONTROLS.md](RELATIVE-CONTROLS.md). Preserve weights and quality gate; do not infer causal equivalence across studies or replace missing evidence with zero. Report uncertainty and sensitivity separately.
