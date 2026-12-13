@@ -1,6 +1,6 @@
 # SWH — Project specification
 
-**Status:** exploration; owner-selected integration direction, validation pending. This specification records project decisions, not implemented product capabilities or OSPS compliance.
+**Status:** exploration; independent architecture selection pending. This specification records project decisions, not implemented product capabilities or OSPS compliance.
 
 ## Objective
 
@@ -16,7 +16,7 @@ Work autonomously in extended multi-candidate blocks; do not stop after individu
 
 ## Acceptance and completion gates
 
-1. Scope: pin the three selected hosts and optional Switchyard Stage; document historical dispositions.
+1. Scope: pin the eligible independent alternatives and optional Switchyard Stage; document historical dispositions.
 2. Evidence: original source and artifacts verified where available; quantitative audit, dependencies, integration interfaces, original tests and relevant economic/quality evidence recorded. Unavailable evidence remains explicitly unresolved.
 3. Selection: applicable eligibility gates and all scoring criteria supported by comparable evidence, official weighted scoring and sensitivity analysis completed; report tradeoffs, uncertainty and baselines. If evidence cannot establish a verified winner, record an inconclusive qualification and permit reversible provisional adoption with explicit rationale and reopening criteria.
 4. Adoption: selected original system installed and integrated with a representative host; configuration, rollback, offline end-to-end smoke, and regression tests verified; necessary changes justified and minimized.

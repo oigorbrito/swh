@@ -2,7 +2,7 @@
 
 **STATUS: EXPLORATION — independent value versus FineCode**
 
-Observed boundary: repository governance and research; no integrated product runtime verified.
+Observed boundary: repository governance, research and offline Stage integration contracts; no adopted product runtime.
 
 Candidate paths: mini-swe-agent or Freehand with optional Stage; Pi + Stage retained as a composed alternative. FineCode Pi-only is the baseline, not an SWH runtime. No dispatcher.
 

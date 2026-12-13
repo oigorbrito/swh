@@ -1,6 +1,6 @@
 # SWH — economical harness adoption
 
-Three alternative harnesses: Pi, mini-swe-agent and Microsoft Freehand. Switchyard Stage is optional; FineCode is the Pi-only comparison baseline. Independent SWH adoption is unresolved. No runtime or economic qualification claimed.
+Three alternative harnesses: Pi, mini-swe-agent and Microsoft Freehand. Switchyard Stage is optional; FineCode is the Pi-only comparison baseline. Independent SWH adoption is unresolved. Offline Stage integration contracts are verified; economic qualification and product adoption are unresolved.
 
 Start at [STATUS](docs/STATUS.md), then [SPEC](SPEC.md), [architecture](docs/ARCHITECTURE.md), [selection](docs/SELECTION.md) and [scoring](docs/SCORING.md). Pi-only research belongs to [FineCode](https://github.com/oigorbrito/FineCode/pull/383).
 
@@ -22,4 +22,4 @@ Owner clarification 2026-12-13: FineCode owns Pi-only adoption and native Pi opt
 
 **STATUS: NOT_RELEASED**
 
-No integrated routing runtime is available yet. The commands above verify repository governance only.
+No adopted product runtime or release. The commands above verify repository governance and offline economic ledger tests. See docs/STATUS.md for separate Stage CI evidence.
