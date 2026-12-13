@@ -1,0 +1,85 @@
+name: stage-host-smoke
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/stage-host-smoke.yml'
+      - 'scripts/stage_host_smoke.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [pi, mini, freehand]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch original sources
+        env:
+          HOST_KIND: ${{ matrix.host }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build"
+          fetch() {
+            local name="$1" repo="$2" sha="$3"
+            git init "$RUNNER_TEMP/$name"
+            git -C "$RUNNER_TEMP/$name" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags "https://github.com/$repo.git" "$sha"
+            test "$(git -C "$RUNNER_TEMP/$name" rev-parse FETCH_HEAD)" = "$sha"
+            mkdir "$RUNNER_TEMP/build/$name"
+            git -C "$RUNNER_TEMP/$name" archive "$sha" | tar -x -C "$RUNNER_TEMP/build/$name"
+          }
+          fetch sy NVIDIA-NeMo/Switchyard f4ecad910e0a6889870ae638f1f7964566729d65
+          case "$HOST_KIND" in
+            pi) fetch pi earendil-works/pi fa1dfe54714cb1f59a5d53d2fc84cbf3d9735e00 ;;
+            mini) fetch mini SWE-agent/mini-swe-agent 04d809ceab9df28f9adaed044884180159172930 ;;
+            freehand) fetch freehand microsoft/FreeHand 67a968330f376e5b3791e2778caf27cd908c5781 ;;
+          esac
+          cp scripts/stage_host_smoke.py "$RUNNER_TEMP/build/"
+      - name: Build isolated original components
+        env:
+          HOST_KIND: ${{ matrix.host }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/build"
+          cat > Dockerfile <<'EOF'
+          FROM rust:latest@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2 AS router
+          WORKDIR /sy
+          COPY sy/ .
+          RUN cargo build --locked -p switchyard-server
+          FROM node:22-bookworm@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+          RUN apt-get update && apt-get install -y python3 python3-venv python3-pip && rm -rf /var/lib/apt/lists/*
+          COPY --from=router /sy/target/debug/switchyard-server /usr/local/bin/
+          EOF
+          case "$HOST_KIND" in
+            pi) cat >> Dockerfile <<'EOF'
+          COPY pi/ /pi/
+          WORKDIR /pi
+          RUN npm ci --ignore-scripts && npm run hydrate:model-data && npm run check:model-data
+          RUN --network=none npm run build:offline
+          EOF
+            ;;
+            mini) cat >> Dockerfile <<'EOF'
+          COPY mini/ /mini/
+          WORKDIR /mini
+          RUN python3 -m venv .venv && .venv/bin/pip install . litellm==1.102.0 && .venv/bin/pip freeze
+          EOF
+            ;;
+            freehand) cat >> Dockerfile <<'EOF'
+          COPY freehand/ /freehand/
+          WORKDIR /freehand
+          RUN python3 -m venv /opt/uv && /opt/uv/bin/pip install uv==0.9.18 && /opt/uv/bin/uv python install 3.13 && /opt/uv/bin/uv sync --locked --python 3.13
+          EOF
+            ;;
+          esac
+          echo 'COPY stage_host_smoke.py /smoke.py' >> Dockerfile
+          docker build --pull -t swh-host-smoke .
+          docker image inspect swh-host-smoke --format '{{.Id}}'
+      - name: Run actual host and original router with loopback only
+        env:
+          HOST_KIND: ${{ matrix.host }}
+        run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --pids-limit 1024 -e HOST_KIND="$HOST_KIND" swh-host-smoke python3 /smoke.py
