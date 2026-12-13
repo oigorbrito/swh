@@ -6,9 +6,9 @@ Updated 2026-12-13. Supersedes historical shortlists and next-step instructions.
 
 | Host + Stage | Direct economic benchmark | Technical evidence | Next gate |
 |---|---|---|---|
-| Pi | Not located | Upstream integration example (Composite, not automatically Stage); Pi 1.10.0 64 offline tests across 11 suites | Verify original Stage path and compatibility |
-| mini-swe-agent | Not located | Static integration evidence only | Verify original Stage path, state and tool protocol |
-| Freehand | Not located | 210 original provider tests; no verified Switchyard integration | Verify original supported proxy/transport and state |
+| Pi | Not located | Upstream integration example (Composite, not automatically Stage); Pi 1.10.0 64 offline tests across 11 suites; B1 actual host smoke PASS | Verify original Stage path and compatibility |
+| mini-swe-agent | Not located | B1 actual host smoke PASS | Verify original Stage path, state and tool protocol |
+| Freehand | Not located | 210 original provider tests; B1 actual host smoke PASS | Verify original supported proxy/transport and state |
 
 Switchyard pinned f4ecad910e0a6889870ae638f1f7964566729d65: 121 original native server tests PASS (run 48715958039, job 149750421492), plus earlier libsy evidence. Pi provider 29 tests run 49066249302 and native routing 35 tests run 49123438319; Freehand 210 tests run 49064493356. These are simulated contract checks, not benchmark quality or complete host integration.
 
@@ -34,4 +34,4 @@ Canonical verification: python scripts/harness.py and python -m unittest discove
 
 ## Current integration qualification
 
-[Common transport qualification](STAGE-COMMON-TRANSPORT.md): original server reference, 12-arm design, static host interfaces and scoped original test workflow. Actual host integration pending.
+[Common transport qualification](STAGE-COMMON-TRANSPORT.md): original server reference, 12-arm design, static host interfaces and scoped original test workflow. B1 PASS all three original hosts; run 49140337451, merged PR 38. B2a tests recovery hold, fresh session and token attribution; return to cheap within a session remains a separate gate.

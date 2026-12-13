@@ -1,0 +1,3 @@
+# Session identity gap
+
+Run 49141334782: all three default local Chat integrations selected cheap,strong,cheap,cheap instead of cheap,strong,strong,strong. B1 remains valid. Explicit stable session identity is required for stateful Stage. Pi provider headers and mini LiteLLM extra_headers are configuration-only candidates. Freehand Chat sends x-session-id only for OpenRouter endpoints; the diagnostic relay adds identity per invocation without changing routing or payload. This relay is NOT an adopted production component; its use is an explicit integration cost. No direct native Freehand stateful PASS may be claimed from this test. New diagnostic expects cheap,strong,strong,strong,cheap then a fresh cheap request, same original server. CI pending.
