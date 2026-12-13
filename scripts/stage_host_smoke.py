@@ -1,0 +1,94 @@
+import json, os, pathlib, subprocess, threading, time, urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+# Scripted provider, not a router. Only the original Switchyard chooses a target.
+calls=[]
+host=os.environ["HOST_KIND"]
+class Mock(BaseHTTPRequestHandler):
+    def do_POST(self):
+        b=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        model=b["model"]; calls.append({"model":model,"messages":b.get("messages"),"stream":b.get("stream")})
+        print("PHYSICAL",json.dumps(calls[-1]),flush=True)
+        n=len(calls)
+        tools=b.get("tools",[])
+        names=[t.get("function",{}).get("name") for t in tools]
+        bash=next((x for x in names if x and x.lower()=="bash"),None)
+        if n==1:
+            assert bash, names
+            command="printf 'fatal runtime error: out of memory\\n'; exit 1"
+        elif host=="mini":
+            command="echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+        else:
+            command=None
+        if n>4: raise RuntimeError("unexpected extra calls")
+        msg={"role":"assistant","content":"SWH_SMOKE_DONE" if command is None else "Run scripted command"}
+        if command is not None:
+            msg["tool_calls"]=[{"id":f"call_{n}","type":"function","function":{"name":bash,"arguments":json.dumps({"command":command})}}]
+        finish="tool_calls" if command is not None else "stop"
+        usage={"prompt_tokens":100,"completion_tokens":20,"total_tokens":120}
+        common={"id":f"chatcmpl-{n}","created":1700000000,"model":model}
+        if b.get("stream"):
+            self.send_response(200);self.send_header("Content-Type","text/event-stream");self.end_headers()
+            def event(delta,reason=None):
+                self.wfile.write(("data: "+json.dumps(dict(common,object="chat.completion.chunk",choices=[{"index":0,"delta":delta,"finish_reason":reason}]))+"\n\n").encode())
+            event({"role":"assistant","content":msg["content"]})
+            if command is not None:
+                event({"tool_calls":[dict(msg["tool_calls"][0],index=0)]})
+            event({},finish)
+            self.wfile.write(("data: "+json.dumps(dict(common,object="chat.completion.chunk",choices=[],usage=usage))+"\n\ndata: [DONE]\n\n").encode())
+        else:
+            body=json.dumps(dict(common,object="chat.completion",choices=[{"index":0,"message":msg,"finish_reason":finish}],usage=usage)).encode()
+            self.send_response(200);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
+
+mock=ThreadingHTTPServer(("127.0.0.1",18080),Mock)
+threading.Thread(target=mock.serve_forever,daemon=True).start()
+root=pathlib.Path("/tmp/swh-smoke");root.mkdir(exist_ok=True)
+cfg=root/"stage.toml"
+cfg.write_text("""schema_version = 1
+[llm_clients.mock]
+format = "openai_chat"
+base_url = "http://127.0.0.1:18080/v1"
+[targets.strong]
+id = "mock/strong"
+llm_client = "mock"
+[targets.cheap]
+id = "mock/cheap"
+llm_client = "mock"
+[routes.stage]
+id = "swh-stage"
+type = "stage_router"
+capable_target = "strong"
+efficient_target = "cheap"
+picker = "efficient_first"
+confidence_threshold = 0.5
+""")
+server=subprocess.Popen(["/usr/local/bin/switchyard-server","--config",str(cfg),"--host","127.0.0.1","--port","18081"])
+try:
+    for _ in range(100):
+        try:
+            urllib.request.urlopen("http://127.0.0.1:18081/v1/stats",timeout=1).close();break
+        except OSError:
+            if server.poll() is not None: raise RuntimeError("server exited")
+            time.sleep(.1)
+    else: raise RuntimeError("server not ready")
+    env=dict(os.environ,HOME=str(root),OPENAI_API_KEY="mock",MSWEA_CONFIGURED="true",MSWEA_COST_TRACKING="ignore_errors",PI_CODING_AGENT_DIR=str(root/"pi"),FREEHAND_HOME=str(root/"freehand"))
+    task="Run the scripted smoke task."
+    url="http://127.0.0.1:18081/v1"
+    if host=="pi":
+        d=root/"pi";d.mkdir()
+        (d/"models.json").write_text(json.dumps({"providers":{"switchyard":{"baseUrl":url,"api":"openai-completions","apiKey":"mock","models":[{"id":"swh-stage","name":"Smoke","contextWindow":128000,"maxTokens":4096,"reasoning":False}]}}}))
+        cmd=["node","/pi/packages/coding-agent/dist/cli.js","--provider","switchyard","--model","swh-stage","--thinking","off","--no-session","-p",task]
+    elif host=="mini":
+        cmd=["/mini/.venv/bin/mini","-m","openai/swh-stage","-t",task,"-y","--exit-immediately","-l","0","-c","mini.yaml","-c","agent.step_limit=4","-c","model.cost_tracking=ignore_errors","-c","model.model_kwargs.api_base="+url,"-o",str(root/"mini.json")]
+    else:
+        cmd=["/freehand/.venv/bin/freehand","--provider","openai-chat","--api-base",url,"--api-key-env","OPENAI_API_KEY","--model","swh-stage","-p",task]
+    p=subprocess.run(cmd,cwd=root,env=env,timeout=120,text=True,capture_output=True)
+    print("HOST_EXIT",p.returncode,p.stdout,p.stderr,flush=True)
+    print("STATS",urllib.request.urlopen(url+"/stats").read().decode(),flush=True)
+    assert p.returncode==0,p.returncode
+    assert len(calls)==2, calls
+    assert [c["model"] for c in calls]==["mock/cheap","mock/strong"],calls
+    assert "fatal runtime error: out of memory" in json.dumps(calls[1]["messages"])
+    print("PASS: original host -> original Stage -> cheap then strong, failure history preserved",flush=True)
+finally:
+    server.terminate();server.wait(timeout=10);mock.shutdown()
