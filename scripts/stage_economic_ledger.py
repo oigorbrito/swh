@@ -69,7 +69,11 @@ def evaluate(records):
         ci=paired_ci(groups[h,"strong"],groups[h,"stage"])
         result[h]["quality_ci_pp"]=ci
         result[h]["task_clusters"]=len({k[0] for k in keys})
-        result[h]["quality_gate"]="PASS" if ci and ci[0]>=-3 else "GAP" if ci and ci[1]<-3 else "INCONCLUSIVE"
+        result[h]["interval_gate"]="PASS" if ci and ci[0]>=-3 else "GAP" if ci and ci[1]<-3 else "INCONCLUSIVE"
+        # A descriptive percentile interval alone cannot qualify a small or
+        # degenerate sample without a predeclared sampling and coverage review.
+        result[h]["quality_gate"]="GAP" if ci and ci[1]<-3 else "INCONCLUSIVE"
+        result[h]["qualification_note"]="Noninferiority requires predeclared sample-size and coverage review."
     return result
 
 if __name__=="__main__":

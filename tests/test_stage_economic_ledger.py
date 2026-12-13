@@ -44,3 +44,12 @@ class LedgerTests(unittest.TestCase):
         for row in r:
             if row["arm"]=="stage": row["solved"]=False
         self.assertEqual(evaluate(r)["pi"]["quality_gate"],"GAP")
+
+    def test_all_tied_two_clusters_not_pass(self):
+        r=fixture();extra=fixture()
+        for row in extra:
+            row["task"]="second"
+            for call in row["calls"]: call["id"]+="second"
+        result=evaluate(r+extra)["pi"]
+        self.assertEqual(result["interval_gate"],"PASS")
+        self.assertEqual(result["quality_gate"],"INCONCLUSIVE")
