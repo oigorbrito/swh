@@ -39,7 +39,10 @@ class Mock(BaseHTTPRequestHandler):
                 body=json.dumps({"error":{"message":"upstream is unavailable"}}).encode()
                 self.send_response(503);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
                 return
-            body=json.dumps({"id":"probe","object":"chat.completion","created":1700000000,"model":model,"choices":[{"index":0,"message":{"role":"assistant","content":"probe-ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":100,"completion_tokens":20,"total_tokens":120}}).encode()
+            usage={"prompt_tokens":100,"completion_tokens":20,"total_tokens":120}
+            if marker=="usage-detail":
+                usage.update(prompt_tokens_details={"cached_tokens":40},completion_tokens_details={"reasoning_tokens":8})
+            body=json.dumps({"id":"probe","object":"chat.completion","created":1700000000,"model":model,"choices":[{"index":0,"message":{"role":"assistant","content":"probe-ok"},"finish_reason":"stop"}],"usage":usage}).encode()
             self.send_response(200);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
             return
         model=b["model"]; calls.append({"model":model,"messages":b.get("messages"),"stream":b.get("stream")})
@@ -100,6 +103,10 @@ picker = "efficient_first"
 confidence_threshold = 0.5
 recent_turn_window = 1
 hold_turns = 2
+[routes.fixed]
+id = "swh-fixed"
+type = "passthrough"
+target = "cheap"
 """)
 server=subprocess.Popen(["/usr/local/bin/switchyard-server","--config",str(cfg),"--host","127.0.0.1","--port","18081"])
 try:
@@ -158,11 +165,11 @@ try:
     # A must retain its capable tier while B remains cheap. No host concurrency claim.
     concurrency_probe=True
     from concurrent.futures import ThreadPoolExecutor
-    def probe(sid, marker, signal=None):
+    def probe(sid, marker, signal=None, route="swh-stage"):
         messages=[{"role":"user","content":marker}]
         if signal is not None:
             messages.extend([{"role":"assistant","content":"","tool_calls":[{"id":"probe-tool","type":"function","function":{"name":"bash","arguments":json.dumps({"command":"printf recovered > probe.txt"})}}]},{"role":"tool","tool_call_id":"probe-tool","content":signal}])
-        req=urllib.request.Request(url+"/chat/completions",data=json.dumps({"model":"swh-stage","messages":messages,"stream":False}).encode(),headers={"Content-Type":"application/json","x-switchyard-session-id":sid})
+        req=urllib.request.Request(url+"/chat/completions",data=json.dumps({"model":route,"messages":messages,"stream":False}).encode(),headers={"Content-Type":"application/json","x-switchyard-session-id":sid})
         with urllib.request.urlopen(req,timeout=20) as response: return json.load(response)
     probe("probe-A","A-start")
     probe("probe-A","A-critical","fatal runtime error: out of memory")
@@ -206,6 +213,20 @@ try:
     assert outage_stats["total_tokens"]["total"]==1920,outage_stats
     assert outage_stats["models"]["mock/cheap"]["errors"]>=1,outage_stats
     assert outage_stats["models"]["mock/strong"]["errors"]>=1,outage_stats
+    # B3c: reported cache and reasoning are subsets, not extra token totals.
+    detail=probe("usage-probe","usage-detail")
+    assert detail["usage"]["prompt_tokens_details"]["cached_tokens"]==40,detail
+    assert detail["usage"]["completion_tokens_details"]["reasoning_tokens"]==8,detail
+    usage_stats=json.loads(urllib.request.urlopen(url+"/stats").read())
+    for key,delta in {"prompt":100,"completion":20,"cached":40,"reasoning":8,"total":120}.items():
+        assert usage_stats["total_tokens"][key]-outage_stats["total_tokens"][key]==delta,(key,usage_stats)
+    # Fixed route control with a critical signal that would otherwise escalate.
+    fixed=probe("rollback-probe","fixed-control","fatal runtime error: out of memory",route="swh-fixed")
+    assert fixed["model"]=="mock/cheap",fixed
+    assert probe_calls[-2:]==[("usage-detail","mock/cheap"),("fixed-control","mock/cheap")],probe_calls
+    rollback_stats=json.loads(urllib.request.urlopen(url+"/stats").read())
+    assert rollback_stats["total_tokens"]["total"]==2160,rollback_stats
+    print("PASS B3c: usage detail preservation and fixed-route rollback control",flush=True)
     print("PASS B3b: bounded failover, exhaustion, recovery and reported usage",flush=True)
     print("PASS B3a: concurrent protocol isolation and aggregate token reconciliation",flush=True)
     print("PASS B2: recovery hold, return, fresh session, physical attribution and token reconciliation",flush=True)
