@@ -1,0 +1,67 @@
+name: native-router-compatibility
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/native-router-compatibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pi-official:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Fetch pinned Pi
+        run: |
+          set -euo pipefail
+          sha=90c03134a165b76223ac17848734022777f2aea9
+          git init "$RUNNER_TEMP/pi"
+          git -C "$RUNNER_TEMP/pi" fetch --depth=1 --no-tags https://github.com/earendil-works/pi.git "$sha"
+          test "$(git -C "$RUNNER_TEMP/pi" rev-parse FETCH_HEAD)" = "$sha"
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/pi" archive "$sha" | tar -x -C "$RUNNER_TEMP/source"
+      - name: Build locked environment
+        run: |
+          cat > "$RUNNER_TEMP/Dockerfile" <<'EOF'
+          FROM node:22-bookworm@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+          WORKDIR /candidate
+          COPY . .
+          RUN npm ci --ignore-scripts
+          RUN npm run hydrate:model-data && npm run check:model-data
+          RUN npm run build:offline
+          ENV HOME=/tmp/pi-home
+          WORKDIR /candidate/packages/coding-agent
+          CMD ["../../node_modules/.bin/vitest","run","--reporter=verbose","test/jev-router-example.test.ts"]
+          EOF
+          docker build --pull -f "$RUNNER_TEMP/Dockerfile" -t swh-pi-router "$RUNNER_TEMP/source"
+      - name: Original tests with network disabled
+        run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 3g swh-pi-router
+  switchyard-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch pinned Switchyard
+        run: |
+          set -euo pipefail
+          sha=f4ecad910e0a6889870ae638f1f7964566729d65
+          git init "$RUNNER_TEMP/sy"
+          git -C "$RUNNER_TEMP/sy" fetch --depth=1 --no-tags https://github.com/NVIDIA-NeMo/Switchyard.git "$sha"
+          test "$(git -C "$RUNNER_TEMP/sy" rev-parse FETCH_HEAD)" = "$sha"
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/sy" archive "$sha" | tar -x -C "$RUNNER_TEMP/source"
+      - name: Build original binding and locked example
+        run: |
+          cat > "$RUNNER_TEMP/Dockerfile" <<'EOF'
+          FROM node:22-bookworm@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+          RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup.sh && sh /tmp/rustup.sh -y --profile minimal --default-toolchain none && rm /tmp/rustup.sh
+          ENV PATH=/root/.cargo/bin:$PATH
+          WORKDIR /candidate
+          COPY . .
+          RUN npm --prefix bindings/typescript ci --ignore-scripts && npm --prefix bindings/typescript run build
+          RUN npm --prefix examples/pi ci --ignore-scripts
+          ENV HOME=/tmp/pi-home
+          CMD ["sh","-c","npm --prefix examples/pi run typecheck && npm --prefix examples/pi test"]
+          EOF
+          docker build --pull -f "$RUNNER_TEMP/Dockerfile" -t swh-switchyard-router "$RUNNER_TEMP/source"
+      - name: Original tests with network disabled
+        run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 3g swh-switchyard-router
