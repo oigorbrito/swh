@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-12",
+  "level": "resultados agregados, não dados por tarefa",
+  "datasets": {
+    "frontierharness_startup": {
+      "type": "reanalise_pareada_de_dados_publicos",
+      "source": "https://runta.com/blog/introducing-frontierharness-eval-v1-1/",
+      "data": "https://frontierharness.org/api/live",
+      "snapshot": "1xhh2cu",
+      "sha256": "03465cdb1b8cdeeee334e2b5be337b34112c432ff4cc068f44dc396c63b37ad8",
+      "trials_in_snapshot": 27280,
+      "tasks_calibration": 30,
+      "tasks_held_out": 32,
+      "attempts_per_complete_cell": 4,
+      "fixed_comparison": {
+        "quality_delta_pp": -0.156,
+        "quality_ci95_pp": [
+          -2.34,
+          2.03
+        ],
+        "inference_cost_per_solution_delta_pct": -6.33,
+        "inference_cost_ci95_pct": [
+          -11.61,
+          -0.55
+        ],
+        "inference_and_sandbox_cost_per_solution_delta_pct": -6.4
+      },
+      "matched_mix_comparison": {
+        "quality_delta_pp": -0.21,
+        "quality_ci95_pp": [
+          -1.25,
+          0.76
+        ],
+        "inference_and_sandbox_cost_per_solution_delta_pct": -1.1,
+        "cost_ci95_pct": [
+          -4.86,
+          2.62
+        ],
+        "control": "expectativa do sorteio com as mesmas proporções por modelo, não uma nova execução"
+      }
+    },
+    "harness_leaderboard_clean_retry": {
+      "type": "reanalise_pareada_de_dados_publicos",
+      "data": "https://huggingface.co/buckets/harness-hub/harness-leaderboard/tree/results",
+      "version": "0.1.16",
+      "sha256": "dca5b44b4846599c1954dd9cd61b83a192295c67585b2682f3d70332ccdf7166",
+      "deepswe": {
+        "tasks_calibration": 55,
+        "tasks_held_out": 56,
+        "fixed_success_pct": 77.98,
+        "switch_harness": {
+          "success_pct": 77.78,
+          "quality_delta_pp": -0.2,
+          "quality_ci95_pp": [
+            -6.22,
+            6.09
+          ],
+          "cost_per_solution_delta_pct": -11.89,
+          "cost_ci95_pct": [
+            -19.91,
+            -3.93
+          ],
+          "tokens_per_solution_delta_pct": -12.81
+        },
+        "switch_model": {
+          "quality_delta_pp": -5.95,
+          "quality_ci95_pp": [
+            -10.73,
+            -0.43
+          ],
+          "tokens_per_solution_delta_pct": 9.89,
+          "tokens_ci95_pct": [
+            0.03,
+            20.44
+          ]
+        }
+      },
+      "terminal_bench_2_1": {
+        "tasks_held_out": 85,
+        "alternate_fixed_success_pct": 81.18,
+        "switch_harness_success_pct": 77.91,
+        "quality_delta_pp": -3.27,
+        "quality_ci95_pp": [
+          -6.54,
+          0.39
+        ],
+        "cost_per_solution_delta_pct": 9.55
+      }
+    },
+    "switchyard_stage": {
+      "type": "benchmark_publicado_com_calculo_de_custo_por_solucao",
+      "source": "https://nvidia-nemo.github.io/Switchyard/benchmarks/",
+      "harness": "Codex CLI 0.158.0",
+      "deepswe": {
+        "stage_solved": 247,
+        "strong_fixed_solved": 245,
+        "low_cost_fixed_solved": 212,
+        "attempts_per_arm": 339,
+        "estimated_inference_cost_per_solution_delta_pct": -23.2
+      },
+      "swe_atlas_qna": {
+        "stage_solved": 218,
+        "strong_fixed_solved": 223,
+        "low_cost_fixed_solved": 131,
+        "attempts_per_arm": 372,
+        "estimated_inference_cost_per_solution_delta_pct": -7.1
+      },
+      "limitation": "Sem pareamento por tarefa verificado; estimativa de inferência exclui juízes e infraestrutura."
+    },
+    "failure_complementarity_clean_restart": {
+      "type": "reanalise_pareada_de_dados_publicos",
+      "source": "https://ioet-y.github.io/blog/failure-complementarity/",
+      "source_blob": "ba7e87ab1974131fe3ca07405a38dc2fa4c74e0c",
+      "tasks": 60,
+      "paired_resamples": 50000,
+      "fixed_clean_restart_success_pct": 40.56,
+      "switch_model_clean_restart_delta_pp": 0.83,
+      "switch_model_clean_restart_ci95_pp": [
+        -1.11,
+        3.06
+      ],
+      "same_model_reuse_files_delta_pp": -4.44,
+      "same_model_reuse_files_ci95_pp": [
+        -9.44,
+        0.28
+      ],
+      "switch_model_reuse_files_delta_pp": -3.33,
+      "switch_model_reuse_files_ci95_pp": [
+        -8.89,
+        2.22
+      ]
+    },
+    "jev_public_runs": {
+      "type": "reanalise_pareada_de_dados_publicos",
+      "data": "https://huggingface.co/datasets/JevAgentHarness/coding-agent-decisions/tree/363f18fe88f906f0dd9ce6f3439c56cb35b3c512",
+      "tasks": 20,
+      "router_solved": 17,
+      "fixed_solved": 17,
+      "quality_ci95_pp": [
+        -15,
+        15
+      ],
+      "router_reported_cost_usd": 3.1613,
+      "fixed_reported_cost_usd": 3.3819,
+      "agent_time_delta_pct": 47,
+      "limitation": "Custo registrado, não uma auditoria completa do faturamento."
+    },
+    "bitrouter_public_runs": {
+      "type": "reanalise_pareada_de_dados_publicos",
+      "data": "https://huggingface.co/datasets/BitRouterAI/benchmarks/tree/a9ea4fe7a120a4ab1d2b3af99c665ef3f815ad00/terminal-bench-2.1/router-random-study/parquet",
+      "tasks": 80,
+      "router_success_pct": 81.25,
+      "fixed_success_pct": 81.56,
+      "random_success_pct": 76.5,
+      "router_vs_fixed_quality_delta_pp": -0.31,
+      "router_vs_fixed_quality_ci95_pp": [
+        -4.81,
+        4.13
+      ],
+      "router_vs_random_quality_delta_pp": 4.75,
+      "router_vs_random_quality_ci95_pp": [
+        1,
+        8.75
+      ],
+      "router_vs_random_equal_price_tokens_per_solution_delta_pct": -8.74,
+      "router_vs_random_equal_price_tokens_ci95_pct": [
+        -19.34,
+        3.48
+      ],
+      "limitation": "Provedores upstream e concorrência diferiram, sem identificação causal do efeito do roteamento."
+    },
+    "offline": {
+      "type": "testes_funcionais_sem_inferencia",
+      "pi_native_jev": "Quatro cenários sintéticos aprovados; sem medida econômica ou de qualidade.",
+      "mid_session_handoff": "Pi 1.9.0 e Codex 0.172.0-alpha.2 leram formatos nativos; rejeitaram o arquivo da outra ferramenta. Resume nativo do Codex bloqueado no ambiente.",
+      "jev_agent_harness": "Seis caminhos HTTP locais com substitutos sintéticos; tentativas físicas ou uso ausente não foram representados corretamente em partes do log nativo."
+    }
+  }
+}
