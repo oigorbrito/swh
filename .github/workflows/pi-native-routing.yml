@@ -29,6 +29,7 @@ jobs:
           COPY . .
           RUN node --version && npm --version && npm ci --ignore-scripts
           RUN npm run hydrate:model-data && npm run check:model-data
+          RUN --network=none npm run build:offline
           ENV HOME=/tmp/pi-home
           WORKDIR /candidate/packages/coding-agent
           CMD ["../../node_modules/.bin/vitest","run","--reporter=verbose","test/jev-router-example.test.ts","test/virtual-models.test.ts","test/suite/virtual-models.test.ts","test/model-runtime-classifiers.test.ts"]
