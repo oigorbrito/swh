@@ -3,19 +3,22 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Scripted provider, not a router. Only the original Switchyard chooses a target.
 calls=[]
+scenario_start=0
 host=os.environ["HOST_KIND"]
 class Mock(BaseHTTPRequestHandler):
     def do_POST(self):
         b=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         model=b["model"]; calls.append({"model":model,"messages":b.get("messages"),"stream":b.get("stream")})
         print("PHYSICAL",json.dumps(calls[-1]),flush=True)
-        n=len(calls)
+        n=len(calls)-scenario_start
         tools=b.get("tools",[])
         names=[t.get("function",{}).get("name") for t in tools]
         bash=next((x for x in names if x and x.lower()=="bash"),None)
-        if n==1:
+        if n==1 and scenario_start==0:
             assert bash, names
             command="printf 'fatal runtime error: out of memory\\n'; exit 1"
+        elif scenario_start==0 and 2<=n<=3:
+            command="printf recovered > recovery.txt"
         elif host=="mini":
             command="echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
         else:
@@ -61,6 +64,8 @@ capable_target = "strong"
 efficient_target = "cheap"
 picker = "efficient_first"
 confidence_threshold = 0.5
+recent_turn_window = 1
+hold_turns = 2
 """)
 server=subprocess.Popen(["/usr/local/bin/switchyard-server","--config",str(cfg),"--host","127.0.0.1","--port","18081"])
 try:
@@ -79,16 +84,30 @@ try:
         (d/"models.json").write_text(json.dumps({"providers":{"switchyard":{"baseUrl":url,"api":"openai-completions","apiKey":"mock","models":[{"id":"swh-stage","name":"Smoke","contextWindow":128000,"maxTokens":4096,"reasoning":False}]}}}))
         cmd=["node","/pi/packages/coding-agent/dist/cli.js","--provider","switchyard","--model","swh-stage","--thinking","off","--no-session","-p",task]
     elif host=="mini":
-        cmd=["/mini/.venv/bin/mini","-m","openai/swh-stage","-t",task,"-y","--exit-immediately","-l","0","-c","mini.yaml","-c","agent.step_limit=4","-c","model.cost_tracking=ignore_errors","-c","model.model_kwargs.api_base="+url,"-o",str(root/"mini.json")]
+        cmd=["/mini/.venv/bin/mini","-m","openai/swh-stage","-t",task,"-y","--exit-immediately","-l","0","-c","mini.yaml","-c","agent.step_limit=6","-c","model.cost_tracking=ignore_errors","-c","model.model_kwargs.api_base="+url,"-o",str(root/"mini.json")]
     else:
         cmd=["/freehand/.venv/bin/freehand","--provider","openai-chat","--api-base",url,"--api-key-env","OPENAI_API_KEY","--model","swh-stage","-p",task]
-    p=subprocess.run(cmd,cwd=root,env=env,timeout=120,text=True,capture_output=True)
-    print("HOST_EXIT",p.returncode,p.stdout,p.stderr,flush=True)
-    print("STATS",urllib.request.urlopen(url+"/stats").read().decode(),flush=True)
-    assert p.returncode==0,p.returncode
-    assert len(calls)==2, calls
-    assert [c["model"] for c in calls]==["mock/cheap","mock/strong"],calls
+    def run(command):
+        p=subprocess.run(command,cwd=root,env=env,timeout=120,text=True,capture_output=True)
+        print("HOST_EXIT",p.returncode,p.stdout,p.stderr,flush=True)
+        assert p.returncode==0,p.returncode
+    run(cmd)
+    assert len(calls)==4,calls
+    assert [c["model"] for c in calls]==["mock/cheap","mock/strong","mock/strong","mock/strong"],calls
     assert "fatal runtime error: out of memory" in json.dumps(calls[1]["messages"])
-    print("PASS: original host -> original Stage -> cheap then strong, failure history preserved",flush=True)
+    assert (root/"recovery.txt").read_text()=="recovered"
+    # A new CLI invocation must start a new session; do not restart the router.
+    scenario_start=len(calls)
+    run(cmd)
+    assert len(calls)==5,calls
+    assert calls[-1]["model"]=="mock/cheap",calls
+    assert "fatal runtime error: out of memory" not in json.dumps(calls[-1]["messages"])
+    stats=json.loads(urllib.request.urlopen(url+"/stats").read())
+    print("STATS",json.dumps(stats),flush=True)
+    assert stats["total_requests"]==5 and stats["total_errors"]==0
+    assert stats["total_tokens"]["total"]==600
+    assert stats["targets"]["cheap"]["calls"]==2 and stats["targets"]["strong"]["calls"]==3
+    assert stats["classifier"]["total_requests"]==0
+    print("PASS B2a: recovery hold, fresh session, physical attribution and token reconciliation",flush=True)
 finally:
     server.terminate();server.wait(timeout=10);mock.shutdown()
