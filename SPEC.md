@@ -4,11 +4,7 @@
 
 ## Objective
 
-Select and adopt the existing complete agent-task execution architecture (fixed-model harness, router + harness, native routing harness, model cascade, or hybrid) that best balances economic efficiency and verified task quality with simple integration, maintainability, routing capability and operational performance. SWH is independent of RMH. Reuse original upstream components before customizing; do not design a replacement router before selection.
-
-## Scope and discovery
-
-Candidate count is open. Models are experimental controls, not standalone selection candidates. Compare whole execution systems, not model rankings or classifier rankings. Investigate model artifacts only when needed for policy identity, feasibility or costs. See [architecture comparison](docs/ARCHITECTURE-COMPARISON.md). Integrated agent harnesses, proxies, libraries, cascades, orchestrators and learned decision models are eligible. No predetermined programming language, architecture, model, provider or integration style. Local, remote and hybrid routing are equally eligible; include all decision and inference costs. Eligibility does not authorize spending. Discover systematically through benchmarks, papers, surveys and original repositories; stop discovery only at documented saturation of relevant sources, not an arbitrary count. Classify research-only artifacts and benchmark platforms separately from adoptable implementations; revisit when evidence warrants. Include fixed-model policies as baselines and eligible final adoption outcomes, including the possibility that routing offers no benefit in a given workload. Compare fixed inexpensive and strong models against routing; record applicable checks without silently changing scoring weights.
+Validate and adopt the best evidenced of Pi + Switchyard Stage, mini-swe-agent + Switchyard Stage, and Freehand + Switchyard Stage. Reuse original components; no new router or multi-harness orchestration. Compare fixed cheap, strong and increased-effort controls. No unrelated candidate discovery.
 
 ## Normative evaluation
 
@@ -20,7 +16,7 @@ Work autonomously in extended multi-candidate blocks; do not stop after individu
 
 ## Acceptance and completion gates
 
-1. Discovery: documented search coverage, pinned candidates, deduplication and recorded exclusions with reasons.
+1. Scope: pin the three selected hosts and Switchyard Stage; document historical dispositions.
 2. Evidence: original source and artifacts verified where available; quantitative audit, dependencies, integration interfaces, original tests and relevant economic/quality evidence recorded. Unavailable evidence remains explicitly unresolved.
 3. Selection: applicable eligibility gates and all scoring criteria supported by comparable evidence, official weighted scoring and sensitivity analysis completed; report tradeoffs, uncertainty and baselines. If evidence cannot establish a winner, record an inconclusive decision rather than inventing scores.
 4. Adoption: selected original system installed and integrated with a representative host; configuration, rollback, offline end-to-end smoke, and regression tests verified; necessary changes justified and minimized.
@@ -40,7 +36,6 @@ Selection is distinct from adoption. A release or production deployment is not i
 
 If a conflict is found, record it and reconcile with the owner's explicit decisions before applying the affected rule. Preserve template governance and do not claim compliance from documentation alone.
 
+## Active scope — owner decision 2026-12-13
 
-## Owner decision — 2026-12-13 (supersedes earlier exploration scope)
-
-SWH now focuses exclusively on adopting and validating Pi + NVIDIA Switchyard Stage Router: economical model preferred, strong model escalation when needed. This is an owner-selected engineering direction, not a statistical victory or proof of implementation. Preserve original integration and distinguish Stage from Composite and Plan/Execute. Fixed Pi is an experimental control, not an independent product research track. Pi-only upstream, configuration, Virtual Models and native Jev research belongs to FineCode: https://github.com/oigorbrito/FineCode/pull/383. No new unrelated candidate discovery. Historical evidence remains available for provenance and controls; earlier open selection instructions no longer govern the active scope. Existing scoring, quality margin, evidence requirements and spending restrictions remain unchanged. No paid inference, training or deployment authorized.
+SWH adopts NVIDIA Switchyard Stage as the selected router direction and evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. These are separate architectures, not simultaneous agents or an automatic harness selector. Prefer the economical model with escalation to the strong model. Verify actual upstream Stage policy identity; Composite and Plan/Execute are not interchangeable. No host winner established. Fixed models and increased effort remain controls. Pi-only configurations, Virtual Models and native Jev research belong to FineCode (https://github.com/oigorbrito/FineCode/pull/383); retain Pi evidence needed for SWH integration. No further unrelated candidate discovery. Historical records are provenance, not active instructions. This decision supersedes earlier open-ended selection scope; scoring weights, quality gate and spending restrictions remain unchanged. See [active status](docs/STATUS.md) from repository root.

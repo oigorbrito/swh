@@ -2,7 +2,7 @@
 
 ## Goal
 
-Select an existing complete execution system, not design a replacement. Fixed harnesses, external router + harness combinations, native routing harnesses, cascades and hybrids are eligible. Treat underlying models as experimental controls. Use [ARCHITECTURE-COMPARISON.md](ARCHITECTURE-COMPARISON.md) to separate architectural contrasts and avoid model-selection drift.
+Compare the three hosts with the same original Switchyard Stage policy and matched controls. No new router or unrelated candidate discovery. See [STATUS.md](STATUS.md).
 
 ## Gates
 
@@ -25,6 +25,6 @@ No paid inference, training or deployment without explicit authorization. Valida
 
 Apply [DISCRIMINATORY-EVALUATION.md](DISCRIMINATORY-EVALUATION.md) before expanding test coverage. Record candidate/path disposition and reopening evidence; generic regression counts are not selection evidence.
 
-## Owner decision — 2026-12-13 (supersedes earlier exploration scope)
+## Active scope — owner decision 2026-12-13
 
-SWH now focuses exclusively on adopting and validating Pi + NVIDIA Switchyard Stage Router: economical model preferred, strong model escalation when needed. This is an owner-selected engineering direction, not a statistical victory or proof of implementation. Preserve original integration and distinguish Stage from Composite and Plan/Execute. Fixed Pi is an experimental control, not an independent product research track. Pi-only upstream, configuration, Virtual Models and native Jev research belongs to FineCode: https://github.com/oigorbrito/FineCode/pull/383. No new unrelated candidate discovery. Historical evidence remains available for provenance and controls; earlier open selection instructions no longer govern the active scope. Existing scoring, quality margin, evidence requirements and spending restrictions remain unchanged. No paid inference, training or deployment authorized.
+SWH adopts NVIDIA Switchyard Stage as the selected router direction and evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. These are separate architectures, not simultaneous agents or an automatic harness selector. Prefer the economical model with escalation to the strong model. Verify actual upstream Stage policy identity; Composite and Plan/Execute are not interchangeable. No host winner established. Fixed models and increased effort remain controls. Pi-only configurations, Virtual Models and native Jev research belong to FineCode (https://github.com/oigorbrito/FineCode/pull/383); retain Pi evidence needed for SWH integration. No further unrelated candidate discovery. Historical records are provenance, not active instructions. This decision supersedes earlier open-ended selection scope; scoring weights, quality gate and spending restrictions remain unchanged. See [active status](docs/STATUS.md) from repository root.
