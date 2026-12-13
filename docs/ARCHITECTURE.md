@@ -1,14 +1,14 @@
 # Architecture
 
-**STATUS: PROVISIONAL — Pi fixed economical; Stage optional**
+**STATUS: EXPLORATION — independent value versus FineCode**
 
 Observed boundary: repository governance and research; no integrated product runtime verified.
 
-Provisional target: original Pi → fixed economical model. Alternative hosts mini-swe-agent and Freehand remain eligible; original Stage is an optional independently tested transport/policy. No multi-host dispatcher.
+Candidate paths: mini-swe-agent or Freehand with optional Stage; Pi + Stage retained as a composed alternative. FineCode Pi-only is the baseline, not an SWH runtime. No dispatcher.
 
 Preserve original upstream behavior, isolate tests without credentials, account for context, cache, retries, failures and all calls. No paid inference or training. Historical decision 2026-12-10 deferred selection; superseded by owner scope 2026-12-13.
 
 
 ## Active scope — owner decision 2026-12-13
 
-SWH evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. Switchyard Stage is optional, not a required dependency. Fixed economical, increased-effort, strong and Stage configurations are eligible. Owner approval 2026-12-13 permits a reversible provisional adoption based on external evidence, not a verified winner or waiver of the canonical quality gate. No new router, multi-host dispatcher or unrelated candidate discovery. Pi-only native routing research belongs to FineCode. No paid inference or deployment without explicit authorization. See [provisional decision](PROVISIONAL-BASE.md).
+Owner clarification 2026-12-13: FineCode owns Pi-only adoption and native Pi optimization and is the external comparison baseline. SWH must justify an independent architecture by incremental economic or quality benefit over FineCode. Investigate mini-swe-agent and Freehand primarily, retain Pi + Switchyard as a composed alternative. Stage is optional; fixed configurations are eligible controls or provisional alternatives only when they do not duplicate FineCode. No mandatory router, new routing algorithm, automatic multi-host dispatcher, unrelated candidates or paid inference. Reversible provisional selection is permitted, not a verified winner or waiver of the canonical rubric. If no incremental benefit is defensible, defer independent SWH adoption rather than duplicate FineCode.

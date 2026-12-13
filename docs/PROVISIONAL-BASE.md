@@ -1,4 +1,8 @@
-# Provisional base decision — 2026-12-13
+# Historical provisional base decision — superseded 2026-12-13
+
+Owner clarification 2026-12-13: FineCode owns Pi-only adoption and native Pi optimization and is the external comparison baseline. SWH must justify an independent architecture by incremental economic or quality benefit over FineCode. Investigate mini-swe-agent and Freehand primarily, retain Pi + Switchyard as a composed alternative. Stage is optional; fixed configurations are eligible controls or provisional alternatives only when they do not duplicate FineCode. No mandatory router, new routing algorithm, automatic multi-host dispatcher, unrelated candidates or paid inference. Reversible provisional selection is permitted, not a verified winner or waiver of the canonical rubric. If no incremental benefit is defensible, defer independent SWH adoption rather than duplicate FineCode.
+
+The decision below is retained as historical evidence only. PR47 closed unmerged; do not execute the Pi-only adoption plan in SWH.
 
 Owner authorized optional Stage and reversible provisional selection from external evidence. Select original Pi with fixed economical model for initial adoption preparation, not a verified winner. No model/provider purchase or credential authorization. DeepSeek V4 Flash max effort is an external evidence reference, not a live configuration authorization.
 
