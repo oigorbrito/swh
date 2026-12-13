@@ -35,3 +35,7 @@ Canonical verification: python scripts/harness.py and python -m unittest discove
 ## Current integration qualification
 
 [Common transport qualification](STAGE-COMMON-TRANSPORT.md): original server reference, 12-arm design, static host interfaces and scoped original test workflow. B1 PASS all three original hosts; run 49140337451, merged PR 38. B2 PASS with explicit session identity, run 49141873475, merged PR 39. Pi and mini use configuration only; Freehand uses test-only relay. See [session gap](STAGE-SESSION-GAP.md). B3a PASS concurrent protocol isolation (not concurrent host lifecycle), run 49142803206, PR 41 merged. Cache/reasoning fidelity, provider failover and rollback remain unqualified. No economic winner.
+
+## Gate C readiness
+
+B3b PASS run 49143984630 and B3c PASS run 49144757314 (PRs 42 and 43 merged). Protocol-level fault and usage controls, not live billing or concurrent host lifecycle. New offline ledger rejects incomplete 12-arm data, unmatched tasks, unknown billing and simulation. No direct matched Stage outcomes for the three hosts established; no winner. Paired clustered confidence interval remains required.
