@@ -1,0 +1,39 @@
+name: freehand-native-contracts
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/freehand-native-contracts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch pinned public source
+        run: |
+          set -euo pipefail
+          sha=67a968330f376e5b3791e2778caf27cd908c5781
+          git init "$RUNNER_TEMP/freehand"
+          git -C "$RUNNER_TEMP/freehand" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags https://github.com/microsoft/FreeHand.git "$sha"
+          test "$(git -C "$RUNNER_TEMP/freehand" rev-parse FETCH_HEAD)" = "$sha"
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/freehand" archive "$sha" | tar -x -C "$RUNNER_TEMP/source"
+      - name: Build locked isolated test environment
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/Dockerfile" <<'EOF'
+          FROM python:3.13-slim
+          WORKDIR /candidate
+          COPY . .
+          RUN pip install --no-cache-dir uv==0.9.18 && uv sync --locked --extra dev --python /usr/local/bin/python
+          RUN .venv/bin/python --version && uv --version && uv pip freeze
+          ENV HOME=/tmp/freehand-home
+          CMD [".venv/bin/python","-m","pytest","-v","-ra","tests/test_providers.py","tests/test_provider_http.py","tests/test_provider_conformance.py"]
+          EOF
+          docker build --pull -f "$RUNNER_TEMP/Dockerfile" -t swh-freehand-contracts "$RUNNER_TEMP/source"
+          docker image inspect swh-freehand-contracts --format '{{.Id}} {{json .RepoDigests}}'
+      - name: Run original tests without external network or credentials
+        run: |
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 2g swh-freehand-contracts
