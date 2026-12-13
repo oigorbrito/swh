@@ -1,0 +1,3 @@
+# Provider outage control
+
+Run 49143456387 failed all three environments on immediate recovery. Original pinned runner config defaults to failure_cooldown_ms=5000; logs show three physical cheap attempts before successful strong fallback, then three strong attempts on total outage while cheap is cooling down. Immediate new session returned 503 without physical attempt. Test now preserves defaults and asserts cooldown rejection, zero physical calls during cooldown, recovery after 5.2 seconds, exact physical sequence (6 failed HTTP calls and 2 successes), and 1920 reported tokens per environment. Logical error counters are not assumed to count physical retries. No claim of zero failed-call billing. CI pending.

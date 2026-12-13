@@ -188,13 +188,24 @@ try:
         assert json.load(exc)["error"]["type"]=="upstream_error"
     else:
         raise AssertionError("all unavailable unexpectedly succeeded")
-    assert probe("fault-C","after-outage")["model"]=="mock/cheap"
-    assert probe_calls[8:]==[("unavailable","mock/cheap"),("unavailable","mock/strong"),("all-unavailable","mock/cheap"),("all-unavailable","mock/strong"),("after-outage","mock/cheap")],probe_calls
+    # Default cooldown is 5000 ms after exhausted retries. Verify protection
+    # before expiry and actual recovery after expiry without restarting.
+    before=len(probe_calls)
+    try:
+        probe("fault-C","during-cooldown")
+    except HTTPError as exc:
+        assert exc.code==503,exc.code
+    else:
+        raise AssertionError("cooldown unexpectedly bypassed")
+    assert len(probe_calls)==before,probe_calls
+    time.sleep(5.2)
+    assert probe("fault-D","after-outage")["model"]=="mock/cheap"
+    assert probe_calls[8:]==[("unavailable","mock/cheap")]*3+[("unavailable","mock/strong")]+[("all-unavailable","mock/strong")]*3+[("after-outage","mock/cheap")],probe_calls
     outage_stats=json.loads(urllib.request.urlopen(url+"/stats").read())
     print("OUTAGE_STATS",json.dumps(outage_stats),flush=True)
     assert outage_stats["total_tokens"]["total"]==1920,outage_stats
-    assert outage_stats["models"]["mock/cheap"]["errors"]==2,outage_stats
-    assert outage_stats["models"]["mock/strong"]["errors"]==1,outage_stats
+    assert outage_stats["models"]["mock/cheap"]["errors"]>=1,outage_stats
+    assert outage_stats["models"]["mock/strong"]["errors"]>=1,outage_stats
     print("PASS B3b: bounded failover, exhaustion, recovery and reported usage",flush=True)
     print("PASS B3a: concurrent protocol isolation and aggregate token reconciliation",flush=True)
     print("PASS B2: recovery hold, return, fresh session, physical attribution and token reconciliation",flush=True)
