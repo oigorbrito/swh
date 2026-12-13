@@ -4,7 +4,7 @@
 
 ## Objective
 
-Validate and adopt the best evidenced of Pi + Switchyard Stage, mini-swe-agent + Switchyard Stage, and Freehand + Switchyard Stage. Reuse original components; no new router or multi-harness orchestration. Compare fixed cheap, strong and increased-effort controls. No unrelated candidate discovery.
+Provisionally adopt the best evidenced reversible base among Pi, mini-swe-agent and Freehand, with or without original Switchyard Stage. Fixed cheap, strong and increased-effort policies are eligible alternatives. No new router or multi-harness orchestration. No unrelated candidate discovery.
 
 ## Normative evaluation
 
@@ -16,9 +16,9 @@ Work autonomously in extended multi-candidate blocks; do not stop after individu
 
 ## Acceptance and completion gates
 
-1. Scope: pin the three selected hosts and Switchyard Stage; document historical dispositions.
+1. Scope: pin the three selected hosts and optional Switchyard Stage; document historical dispositions.
 2. Evidence: original source and artifacts verified where available; quantitative audit, dependencies, integration interfaces, original tests and relevant economic/quality evidence recorded. Unavailable evidence remains explicitly unresolved.
-3. Selection: applicable eligibility gates and all scoring criteria supported by comparable evidence, official weighted scoring and sensitivity analysis completed; report tradeoffs, uncertainty and baselines. If evidence cannot establish a winner, record an inconclusive decision rather than inventing scores.
+3. Selection: applicable eligibility gates and all scoring criteria supported by comparable evidence, official weighted scoring and sensitivity analysis completed; report tradeoffs, uncertainty and baselines. If evidence cannot establish a verified winner, record an inconclusive qualification and permit reversible provisional adoption with explicit rationale and reopening criteria.
 4. Adoption: selected original system installed and integrated with a representative host; configuration, rollback, offline end-to-end smoke, and regression tests verified; necessary changes justified and minimized.
 5. Handoff: reproducible instructions, pinned artifacts, architecture and test documentation, known limitations and outstanding authorization-dependent work recorded. Run canonical verification and report actual results.
 
@@ -38,4 +38,4 @@ If a conflict is found, record it and reconcile with the owner's explicit decisi
 
 ## Active scope — owner decision 2026-12-13
 
-SWH adopts NVIDIA Switchyard Stage as the selected router direction and evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. These are separate architectures, not simultaneous agents or an automatic harness selector. Prefer the economical model with escalation to the strong model. Verify actual upstream Stage policy identity; Composite and Plan/Execute are not interchangeable. No host winner established. Fixed models and increased effort remain controls. Pi-only configurations, Virtual Models and native Jev research belong to FineCode (https://github.com/oigorbrito/FineCode/pull/383); retain Pi evidence needed for SWH integration. No further unrelated candidate discovery. Historical records are provenance, not active instructions. This decision supersedes earlier open-ended selection scope; scoring weights, quality gate and spending restrictions remain unchanged. See [active status](docs/STATUS.md) from repository root.
+SWH evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. Switchyard Stage is optional, not a required dependency. Fixed economical, increased-effort, strong and Stage configurations are eligible. Owner approval 2026-12-13 permits a reversible provisional adoption based on external evidence, not a verified winner or waiver of the canonical quality gate. No new router, multi-host dispatcher or unrelated candidate discovery. Pi-only native routing research belongs to FineCode. No paid inference or deployment without explicit authorization. See [provisional decision](docs/PROVISIONAL-BASE.md).

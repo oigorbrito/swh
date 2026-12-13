@@ -2,7 +2,7 @@
 
 ## Goal
 
-Compare the three hosts with the same original Switchyard Stage policy and matched controls. No new router or unrelated candidate discovery. See [STATUS.md](STATUS.md).
+Compare the three hosts with eligible fixed policies and optional original Switchyard Stage. No new router or unrelated candidate discovery. See [STATUS.md](STATUS.md).
 
 ## Gates
 
@@ -11,7 +11,7 @@ Compare the three hosts with the same original Switchyard Stage policy and match
 3. Run original tests in isolated environments without credentials or paid inference; inspect upstream CI separately. Record exact commands, versions, exit status, logs and exclusions. Review scripts before execution; use no secrets, read-only tokens and restricted network during tests.
 4. Exercise supported decision paths with existing fixtures or simulated providers where possible. Assess fallback, session isolation, cache behavior, failure handling and observability; mark unsupported or blocked cases explicitly.
 5. Compare published economics: CPA = total cost / correctly solved tasks, resolution, latency, tokens and decision overhead. Distinguish real execution, replay and simulation. Compare only matched tasks, models, harnesses, tariffs, reasoning settings and verification protocols; disclose uncertainty. No new paid quality benchmark.
-6. Select a defensible base only after reviewing evidence. Preserve original behavior first; customize selectively afterward.
+6. Select a reversible provisional base after reviewing evidence; distinguish it from verified qualification. Preserve original behavior first; customize selectively afterward.
 
 ## Evidence semantics
 
@@ -27,4 +27,4 @@ Apply [DISCRIMINATORY-EVALUATION.md](DISCRIMINATORY-EVALUATION.md) before expand
 
 ## Active scope — owner decision 2026-12-13
 
-SWH adopts NVIDIA Switchyard Stage as the selected router direction and evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. These are separate architectures, not simultaneous agents or an automatic harness selector. Prefer the economical model with escalation to the strong model. Verify actual upstream Stage policy identity; Composite and Plan/Execute are not interchangeable. No host winner established. Fixed models and increased effort remain controls. Pi-only configurations, Virtual Models and native Jev research belong to FineCode (https://github.com/oigorbrito/FineCode/pull/383); retain Pi evidence needed for SWH integration. No further unrelated candidate discovery. Historical records are provenance, not active instructions. This decision supersedes earlier open-ended selection scope; scoring weights, quality gate and spending restrictions remain unchanged. See [active status](docs/STATUS.md) from repository root.
+SWH evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. Switchyard Stage is optional, not a required dependency. Fixed economical, increased-effort, strong and Stage configurations are eligible. Owner approval 2026-12-13 permits a reversible provisional adoption based on external evidence, not a verified winner or waiver of the canonical quality gate. No new router, multi-host dispatcher or unrelated candidate discovery. Pi-only native routing research belongs to FineCode. No paid inference or deployment without explicit authorization. See [provisional decision](PROVISIONAL-BASE.md).
