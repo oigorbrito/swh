@@ -24,3 +24,7 @@ No paid inference, training or deployment without explicit authorization. Valida
 ## Discriminatory investigation
 
 Apply [DISCRIMINATORY-EVALUATION.md](DISCRIMINATORY-EVALUATION.md) before expanding test coverage. Record candidate/path disposition and reopening evidence; generic regression counts are not selection evidence.
+
+## Owner decision — 2026-12-13 (supersedes earlier exploration scope)
+
+SWH now focuses exclusively on adopting and validating Pi + NVIDIA Switchyard Stage Router: economical model preferred, strong model escalation when needed. This is an owner-selected engineering direction, not a statistical victory or proof of implementation. Preserve original integration and distinguish Stage from Composite and Plan/Execute. Fixed Pi is an experimental control, not an independent product research track. Pi-only upstream, configuration, Virtual Models and native Jev research belongs to FineCode: https://github.com/oigorbrito/FineCode/pull/383. No new unrelated candidate discovery. Historical evidence remains available for provenance and controls; earlier open selection instructions no longer govern the active scope. Existing scoring, quality margin, evidence requirements and spending restrictions remain unchanged. No paid inference, training or deployment authorized.

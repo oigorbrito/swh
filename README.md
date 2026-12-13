@@ -1,14 +1,10 @@
-# SWH — LLM routing system selection
+# SWH — Pi + NVIDIA Switchyard
 
-SWH is an independent exploratory project to select an existing functional LLM routing system, adopt it, and customize only where evidence justifies it. It is not a new router implementation or a claim of maturity or compliance.
+SWH focuses on the original Pi agent harness with NVIDIA Switchyard Stage Router, preferring an economical model and escalating to a strong model when needed. Integration and economic validation remain pending. This is not a statistical winner or released product.
 
-Adopt before building; reuse before reimplementing; simplify before adding; measure before deciding.
+Pi-only research has moved to [FineCode](https://github.com/oigorbrito/FineCode/pull/383). Historical comparisons remain evidence, not active workstreams.
 
-## Project purpose
-
-Compare JevAgentHarness, NVIDIA Switchyard, GH-AW Router and Microsoft Amplifier Routing Matrix without predetermined architecture, language, harness, provider or model preferences. Preserve the original systems during evaluation. No paid inference or training without explicit authorization.
-
-See [selection protocol](docs/SELECTION.md), [evidence](docs/EVIDENCE.md), [architecture](docs/ARCHITECTURE.md) and [maturity](docs/MATURITY.md).
+See [SPEC](SPEC.md), [architecture](docs/ARCHITECTURE.md), [selection protocol](docs/SELECTION.md) and [scoring](docs/SCORING.md).
 
 ## Canonical verification
 
@@ -17,22 +13,4 @@ python scripts/harness.py
 python -m unittest discover -s tests -v
 ```
 
-These commands verify the repository template, not candidate performance.
-
-## Bootstrap gaps
-
-SWH is licensed under MIT (see LICENSE). Verify repository rules and platform controls; enable Scorecard only with pinned actions when appropriate. Record observable facts in policy/project-state.json.
-
-## Basic usage
-
-**STATUS: NOT_RELEASED**
-
-No routing implementation selected or released.
-
-## Defect reporting
-
-Use GitHub Issues for non-sensitive defects. Follow SECURITY.md for security reports.
-
-## Maturity semantics
-
-Product stage is descriptive, not OSPS maturity evidence. See AGENTS.md and docs/MATURITY.md. IMPLEMENTED != EXECUTED, EXECUTED != VERIFIED.
+No paid inference, training or deployment without explicit authorization. See SECURITY.md for sensitive defects and LICENSE for terms.
