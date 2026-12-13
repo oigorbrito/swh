@@ -39,3 +39,7 @@ Canonical verification: python scripts/harness.py and python -m unittest discove
 ## Gate C readiness
 
 B3b PASS run 49143984630 and B3c PASS run 49144757314 (PRs 42 and 43 merged). Protocol-level fault and usage controls, not live billing or concurrent host lifecycle. New offline ledger rejects incomplete 12-arm data, unmatched tasks, unknown billing and simulation. No direct matched Stage outcomes for the three hosts established; no winner. Paired clustered confidence interval remains required.
+
+## Economic decision boundary
+
+[Five Stage benchmark contrasts](STAGE-ECONOMIC-DECISION-BOUNDARY.md): point CPA saving against strong in all five, premium against cheap in all five, negative cost-matched mixture excess in one. No transfer to selected hosts or paired quality qualification. C1 merged PR44; C2 UNKNOWN_EXTERNAL. No winner.
