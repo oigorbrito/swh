@@ -35,6 +35,10 @@ class Mock(BaseHTTPRequestHandler):
             model=b["model"]
             marker=b["messages"][0]["content"]
             with probe_lock: probe_calls.append((marker,model))
+            if marker=="all-unavailable" or (marker=="unavailable" and model=="mock/cheap"):
+                body=json.dumps({"error":{"message":"upstream is unavailable"}}).encode()
+                self.send_response(503);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
+                return
             body=json.dumps({"id":"probe","object":"chat.completion","created":1700000000,"model":model,"choices":[{"index":0,"message":{"role":"assistant","content":"probe-ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":100,"completion_tokens":20,"total_tokens":120}}).encode()
             self.send_response(200);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
             return
@@ -159,7 +163,7 @@ try:
         if signal is not None:
             messages.extend([{"role":"assistant","content":"","tool_calls":[{"id":"probe-tool","type":"function","function":{"name":"bash","arguments":json.dumps({"command":"printf recovered > probe.txt"})}}]},{"role":"tool","tool_call_id":"probe-tool","content":signal}])
         req=urllib.request.Request(url+"/chat/completions",data=json.dumps({"model":"swh-stage","messages":messages,"stream":False}).encode(),headers={"Content-Type":"application/json","x-switchyard-session-id":sid})
-        with urllib.request.urlopen(req,timeout=20) as response: json.load(response)
+        with urllib.request.urlopen(req,timeout=20) as response: return json.load(response)
     probe("probe-A","A-start")
     probe("probe-A","A-critical","fatal runtime error: out of memory")
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -173,6 +177,25 @@ try:
     assert final_stats["total_requests"]==14 and final_stats["total_errors"]==0,final_stats
     assert final_stats["total_tokens"]["total"]==1680,final_stats
     assert final_stats["targets"]["cheap"]["calls"]==8 and final_stats["targets"]["strong"]["calls"]==6,final_stats
+    # B3b: the original server must fail over before returning a response, then
+    # terminate boundedly on complete unavailability. Never infer unknown usage.
+    from urllib.error import HTTPError
+    assert probe("fault-A","unavailable")["model"]=="mock/strong"
+    try:
+        probe("fault-B","all-unavailable")
+    except HTTPError as exc:
+        assert exc.code==503,exc.code
+        assert json.load(exc)["error"]["type"]=="upstream_error"
+    else:
+        raise AssertionError("all unavailable unexpectedly succeeded")
+    assert probe("fault-C","after-outage")["model"]=="mock/cheap"
+    assert probe_calls[8:]==[("unavailable","mock/cheap"),("unavailable","mock/strong"),("all-unavailable","mock/cheap"),("all-unavailable","mock/strong"),("after-outage","mock/cheap")],probe_calls
+    outage_stats=json.loads(urllib.request.urlopen(url+"/stats").read())
+    print("OUTAGE_STATS",json.dumps(outage_stats),flush=True)
+    assert outage_stats["total_tokens"]["total"]==1920,outage_stats
+    assert outage_stats["models"]["mock/cheap"]["errors"]==2,outage_stats
+    assert outage_stats["models"]["mock/strong"]["errors"]==1,outage_stats
+    print("PASS B3b: bounded failover, exhaustion, recovery and reported usage",flush=True)
     print("PASS B3a: concurrent protocol isolation and aggregate token reconciliation",flush=True)
     print("PASS B2: recovery hold, return, fresh session, physical attribution and token reconciliation",flush=True)
 finally:
