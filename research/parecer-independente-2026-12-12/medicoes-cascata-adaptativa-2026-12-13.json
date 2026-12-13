@@ -1,0 +1,116 @@
+{
+  "data": "2026-12-13",
+  "escopo": "Medições agregadas de cascata adaptativa de modelos em tarefas de código. Nenhum log bruto, patch, credencial ou configuração privada.",
+  "regra_de_adocao": "IC95% pareado para qualidade com limite inferior de pelo menos -3 pp e redução confirmada no custo total por solução verificada. O custo de inferência observado em replay não equivale a uma fatura completa.",
+  "escada_de_esforco_mesmo_modelo": {
+    "fonte": "https://arxiv.org/html/2610.34491#A8.SS1",
+    "tarefas": 113,
+    "tentativas_maximas": 2,
+    "metodo": "Reanálise dos resultados publicados; detectar a falha da primeira tentativa com o verificador final. Controle: mistura aleatória entre baixo→baixo e alto→alto com mesmo gasto esperado.",
+    "ganho_em_quatro_dos_cinco_modelos_pp": [
+      4.6,
+      7.4
+    ],
+    "ganho_no_quinto_pp": 0.15,
+    "exemplo": {
+      "escada_sucesso_pct": 76.8,
+      "mistura_sucesso_pct": 69.42,
+      "custo_esperado_usd_por_tarefa": 3.796
+    }
+  },
+  "deepswe_adaptativo_vs_esforco": {
+    "fonte": "https://deepswe.datacurve.ai/artifacts/v1.1/trials.json",
+    "sha256": "310cb428fe8914cff21b8edcb0b17256884efca55666bd6d6646d223c77d2ce6",
+    "tarefas_calibracao": 55,
+    "tarefas_avaliacao": 56,
+    "metodo": "Mesmo harness e provedor; primeira tentativa Luna medium. Replay após falha conhecida pelo verificador final, com decisão por presença de patch e número de passos. Controle aleatório com mesmo gasto esperado da regra adaptativa.",
+    "adaptativo": {
+      "sucesso_pct": 59.2,
+      "usd_por_tarefa": 1.495,
+      "usd_por_solucao": 2.53
+    },
+    "esforco_maior_mesmo_modelo": {
+      "sucesso_pct": 64.51,
+      "usd_por_tarefa": 1.75,
+      "usd_por_solucao": 2.71
+    },
+    "aleatorio_mesmo_gasto": {
+      "sucesso_pct": 59.05
+    },
+    "adaptativo_menos_esforco": {
+      "qualidade_pp": -5.31,
+      "ic95_qualidade_pp": [
+        -12.42,
+        1.48
+      ],
+      "custo_por_solucao_delta_pct": -6.93,
+      "ic95_custo_por_solucao_pct": [
+        -20.24,
+        9.86
+      ]
+    },
+    "adaptativo_menos_aleatorio": {
+      "qualidade_pp": 0.15,
+      "ic95_qualidade_pp": [
+        -3.32,
+        3.13
+      ]
+    },
+    "decisao": "Não atingiu a margem de não inferioridade contra subir o esforço e não demonstrou ganho sobre o sorteio."
+  },
+  "deepswe_sinais_observaveis": {
+    "fonte": "https://deepswe.datacurve.ai/artifacts/v1.1/release.json",
+    "tarefas": 113,
+    "trajetorias_primeira_tentativa": 452,
+    "metodo": "O sinal lê o código de saída do último comando de teste reconhecido na trajetória. O verificador final só mede o resultado; não entra na decisão de escalonamento. As segundas tentativas são replays de reinícios limpos arquivados; controles aleatórios ajustados ao gasto esperado de cada fallback.",
+    "falhas_no_verificador": 401,
+    "falhas_detectadas": 125,
+    "sucessos_no_verificador": 51,
+    "sucessos_sinalizados_como_falha": 15,
+    "ultimos_testes_locais_com_sucesso": 231,
+    "dos_quais_reprovados_no_verificador": 206,
+    "fallbacks": [
+      {
+        "acao": "Luna esforço maior",
+        "sucesso_pct": 25.61,
+        "usd_por_tarefa": 0.696,
+        "sucesso_aleatorio_pct": 25.52,
+        "delta_pp": 0.087,
+        "ic95_delta_pp": [
+          -2.23,
+          2.32
+        ]
+      },
+      {
+        "acao": "Sol medium",
+        "sucesso_pct": 26.27,
+        "usd_por_tarefa": 0.806,
+        "sucesso_aleatorio_pct": 27.05,
+        "delta_pp": -0.776,
+        "ic95_delta_pp": [
+          -3.22,
+          1.56
+        ]
+      },
+      {
+        "acao": "Terra high",
+        "sucesso_pct": 23.73,
+        "usd_por_tarefa": 0.568,
+        "sucesso_aleatorio_pct": 24.46,
+        "delta_pp": -0.73
+      }
+    ],
+    "subtipos_de_erro": {
+      "tarefas_calibracao": 56,
+      "tarefas_avaliacao": 57,
+      "grupos": [
+        "falha de asserção",
+        "outras falhas"
+      ],
+      "acao_escolhida_nos_dois_grupos": "Luna xhigh",
+      "sucesso_pct": 27.85,
+      "usd_por_tarefa": 0.803
+    },
+    "decisao": "O código de saída do último teste, sozinho, não demonstrou valor como sinal de troca de modelo. Manter o padrão fixo por tarefa; usar mais esforço no mesmo modelo como controle em testes futuros."
+  }
+}
