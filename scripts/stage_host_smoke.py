@@ -1,9 +1,29 @@
-import json, os, pathlib, subprocess, threading, time, urllib.request
+import json, os, pathlib, subprocess, threading, time, urllib.request, http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Scripted provider, not a router. Only the original Switchyard chooses a target.
 calls=[]
 scenario_start=0
+# Freehand cannot set arbitrary headers on its local Chat API. The test-only relay
+# adds a per-invocation ID, never chooses a model or changes a request body.
+class SessionRelay(BaseHTTPRequestHandler):
+    def do_POST(self):
+        body=self.rfile.read(int(self.headers["Content-Length"]))
+        h={k:v for k,v in self.headers.items() if k.lower() not in ("host","connection","content-length","transfer-encoding")}
+        h["x-switchyard-session-id"]="swh-session-"+str(scenario_start)
+        conn=http.client.HTTPConnection("127.0.0.1",18081,timeout=30)
+        try:
+            conn.request("POST",self.path,body=body,headers=h)
+            response=conn.getresponse()
+            self.send_response(response.status)
+            self.send_header("Content-Type",response.getheader("Content-Type","application/json"))
+            self.end_headers()
+            while True:
+                chunk=response.read(4096)
+                if not chunk: break
+                self.wfile.write(chunk); self.wfile.flush()
+        finally: conn.close()
+
 host=os.environ["HOST_KIND"]
 class Mock(BaseHTTPRequestHandler):
     def do_POST(self):
@@ -17,13 +37,13 @@ class Mock(BaseHTTPRequestHandler):
         if n==1 and scenario_start==0:
             assert bash, names
             command="printf 'fatal runtime error: out of memory\\n'; exit 1"
-        elif scenario_start==0 and 2<=n<=3:
+        elif scenario_start==0 and 2<=n<=4:
             command="printf recovered > recovery.txt"
         elif host=="mini":
             command="echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
         else:
             command=None
-        if n>4: raise RuntimeError("unexpected extra calls")
+        if n>5: raise RuntimeError("unexpected extra calls")
         msg={"role":"assistant","content":"SWH_SMOKE_DONE" if command is None else "Run scripted command"}
         if command is not None:
             msg["tool_calls"]=[{"id":f"call_{n}","type":"function","function":{"name":bash,"arguments":json.dumps({"command":command})}}]
@@ -79,6 +99,10 @@ try:
     env=dict(os.environ,HOME=str(root),OPENAI_API_KEY="mock",MSWEA_CONFIGURED="true",MSWEA_COST_TRACKING="ignore_errors",PI_CODING_AGENT_DIR=str(root/"pi"),FREEHAND_HOME=str(root/"freehand"))
     task="Run the scripted smoke task."
     url="http://127.0.0.1:18081/v1"
+    relay=None
+    if host=="freehand":
+        relay=ThreadingHTTPServer(("127.0.0.1",18082),SessionRelay)
+        threading.Thread(target=relay.serve_forever,daemon=True).start()
     if host=="pi":
         d=root/"pi";d.mkdir()
         (d/"models.json").write_text(json.dumps({"providers":{"switchyard":{"baseUrl":url,"api":"openai-completions","apiKey":"mock","models":[{"id":"swh-stage","name":"Smoke","contextWindow":128000,"maxTokens":4096,"reasoning":False}]}}}))
@@ -86,28 +110,36 @@ try:
     elif host=="mini":
         cmd=["/mini/.venv/bin/mini","-m","openai/swh-stage","-t",task,"-y","--exit-immediately","-l","0","-c","mini.yaml","-c","agent.step_limit=6","-c","model.cost_tracking=ignore_errors","-c","model.model_kwargs.api_base="+url,"-o",str(root/"mini.json")]
     else:
-        cmd=["/freehand/.venv/bin/freehand","--provider","openai-chat","--api-base",url,"--api-key-env","OPENAI_API_KEY","--model","swh-stage","-p",task]
+        cmd=["/freehand/.venv/bin/freehand","--provider","openai-chat","--api-base","http://127.0.0.1:18082/v1","--api-key-env","OPENAI_API_KEY","--model","swh-stage","-p",task]
     def run(command):
+        command=list(command)
+        sid="swh-session-"+str(scenario_start)
+        if host=="pi":
+            models=json.loads((d/"models.json").read_text())
+            models["providers"]["switchyard"]["headers"]={"x-switchyard-session-id":sid}
+            (d/"models.json").write_text(json.dumps(models))
+        elif host=="mini":
+            command.extend(["-c","model.model_kwargs.extra_headers.x-switchyard-session-id="+sid])
         p=subprocess.run(command,cwd=root,env=env,timeout=120,text=True,capture_output=True)
         print("HOST_EXIT",p.returncode,p.stdout,p.stderr,flush=True)
         assert p.returncode==0,p.returncode
     run(cmd)
-    assert len(calls)==4,calls
-    assert [c["model"] for c in calls]==["mock/cheap","mock/strong","mock/strong","mock/strong"],calls
+    assert len(calls)==5,calls
+    assert [c["model"] for c in calls]==["mock/cheap","mock/strong","mock/strong","mock/strong","mock/cheap"],calls
     assert "fatal runtime error: out of memory" in json.dumps(calls[1]["messages"])
     assert (root/"recovery.txt").read_text()=="recovered"
     # A new CLI invocation must start a new session; do not restart the router.
     scenario_start=len(calls)
     run(cmd)
-    assert len(calls)==5,calls
+    assert len(calls)==6,calls
     assert calls[-1]["model"]=="mock/cheap",calls
     assert "fatal runtime error: out of memory" not in json.dumps(calls[-1]["messages"])
     stats=json.loads(urllib.request.urlopen(url+"/stats").read())
     print("STATS",json.dumps(stats),flush=True)
-    assert stats["total_requests"]==5 and stats["total_errors"]==0
-    assert stats["total_tokens"]["total"]==600
-    assert stats["targets"]["cheap"]["calls"]==2 and stats["targets"]["strong"]["calls"]==3
+    assert stats["total_requests"]==6 and stats["total_errors"]==0
+    assert stats["total_tokens"]["total"]==720
+    assert stats["targets"]["cheap"]["calls"]==3 and stats["targets"]["strong"]["calls"]==3
     assert stats["classifier"]["total_requests"]==0
-    print("PASS B2a: recovery hold, fresh session, physical attribution and token reconciliation",flush=True)
+    print("PASS B2: recovery hold, return, fresh session, physical attribution and token reconciliation",flush=True)
 finally:
     server.terminate();server.wait(timeout=10);mock.shutdown()
