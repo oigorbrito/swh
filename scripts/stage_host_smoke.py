@@ -71,7 +71,7 @@ try:
             if server.poll() is not None: raise RuntimeError("server exited")
             time.sleep(.1)
     else: raise RuntimeError("server not ready")
-    env=dict(os.environ,HOME=str(root),OPENAI_API_KEY="mock",MSWEA_COST_TRACKING="ignore_errors",PI_CODING_AGENT_DIR=str(root/"pi"),FREEHAND_HOME=str(root/"freehand"))
+    env=dict(os.environ,HOME=str(root),OPENAI_API_KEY="mock",MSWEA_CONFIGURED="true",MSWEA_COST_TRACKING="ignore_errors",PI_CODING_AGENT_DIR=str(root/"pi"),FREEHAND_HOME=str(root/"freehand"))
     task="Run the scripted smoke task."
     url="http://127.0.0.1:18081/v1"
     if host=="pi":
