@@ -2,7 +2,7 @@ import unittest
 from scripts.stage_economic_ledger import evaluate,HOSTS,ARMS
 
 def fixture():
-    return [dict(host=h,arm=a,task="fixture",repeat=0,solved=True,evidence="live_verified",protocol_id="fixture-only",billing_reconciled=True,calls=[dict(id="1",billed_usd="2"),dict(id="2",billed_usd="1")]) for h in HOSTS for a in ARMS]
+    return [dict(host=h,arm=a,task="fixture",repeat=0,solved=True,evidence="live_verified",protocol_id="fixture-only",billing_reconciled=True,calls=[dict(id=h+a+"1",billed_usd="2"),dict(id=h+a+"2",billed_usd="1")]) for h in HOSTS for a in ARMS]
 
 class LedgerTests(unittest.TestCase):
     def test_complete(self):
@@ -15,7 +15,7 @@ class LedgerTests(unittest.TestCase):
         r=fixture();r[0]["calls"][0]["billed_usd"]=None
         with self.assertRaises(ValueError): evaluate(r)
     def test_duplicate(self):
-        r=fixture();r[0]["calls"][1]["id"]="1"
+        r=fixture();r[0]["calls"][1]["id"]=r[0]["calls"][0]["id"]
         with self.assertRaises(ValueError): evaluate(r)
     def test_simulation(self):
         r=fixture();r[0]["evidence"]="simulation"
@@ -29,3 +29,18 @@ class LedgerTests(unittest.TestCase):
     def test_protocol(self):
         r=fixture();r[0]["protocol_id"]="other"
         with self.assertRaises(ValueError): evaluate(r)
+
+    def test_cross_arm_duplicate(self):
+        r=fixture();r[1]["calls"][0]["id"]=r[0]["calls"][0]["id"]
+        with self.assertRaises(ValueError): evaluate(r)
+    def test_single_cluster_inconclusive(self):
+        self.assertEqual(evaluate(fixture())["pi"]["quality_gate"],"INCONCLUSIVE")
+    def test_paired_gap(self):
+        r=fixture();extra=fixture()
+        for row in extra:
+            row["task"]="second"
+            for call in row["calls"]: call["id"]+="second"
+        r+=extra
+        for row in r:
+            if row["arm"]=="stage": row["solved"]=False
+        self.assertEqual(evaluate(r)["pi"]["quality_gate"],"GAP")
