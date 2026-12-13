@@ -4,7 +4,7 @@
 
 ## Objective
 
-Provisionally adopt the best evidenced reversible base among Pi, mini-swe-agent and Freehand, with or without original Switchyard Stage. Fixed cheap, strong and increased-effort policies are eligible alternatives. No new router or multi-harness orchestration. No unrelated candidate discovery.
+Determine whether an independent architecture using mini-swe-agent, Freehand or Pi plus an external component provides incremental value over FineCode. Adopt provisionally only if justified; Stage optional.
 
 ## Normative evaluation
 
@@ -38,4 +38,4 @@ If a conflict is found, record it and reconcile with the owner's explicit decisi
 
 ## Active scope — owner decision 2026-12-13
 
-SWH evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. Switchyard Stage is optional, not a required dependency. Fixed economical, increased-effort, strong and Stage configurations are eligible. Owner approval 2026-12-13 permits a reversible provisional adoption based on external evidence, not a verified winner or waiver of the canonical quality gate. No new router, multi-host dispatcher or unrelated candidate discovery. Pi-only native routing research belongs to FineCode. No paid inference or deployment without explicit authorization. See [provisional decision](docs/PROVISIONAL-BASE.md).
+Owner clarification 2026-12-13: FineCode owns Pi-only adoption and native Pi optimization and is the external comparison baseline. SWH must justify an independent architecture by incremental economic or quality benefit over FineCode. Investigate mini-swe-agent and Freehand primarily, retain Pi + Switchyard as a composed alternative. Stage is optional; fixed configurations are eligible controls or provisional alternatives only when they do not duplicate FineCode. No mandatory router, new routing algorithm, automatic multi-host dispatcher, unrelated candidates or paid inference. Reversible provisional selection is permitted, not a verified winner or waiver of the canonical rubric. If no incremental benefit is defensible, defer independent SWH adoption rather than duplicate FineCode.

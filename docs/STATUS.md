@@ -46,4 +46,9 @@ B3b PASS run 49143984630 and B3c PASS run 49144757314 (PRs 42 and 43 merged). Pr
 
 ## Current owner decision and provisional adoption
 
-Stage optional; provisional Pi fixed economical selected for adoption preparation only. See [PROVISIONAL-BASE.md](PROVISIONAL-BASE.md). Historical router-required statements are superseded. No verified winner or paid inference.
+SUPERSEDED: earlier provisional Pi fixed adoption withdrawn; Stage remains optional. See [PROVISIONAL-BASE.md](PROVISIONAL-BASE.md). Historical router-required statements are superseded. No verified winner or paid inference.
+
+## Active project boundary — latest owner clarification
+
+Owner clarification 2026-12-13: FineCode owns Pi-only adoption and native Pi optimization and is the external comparison baseline. SWH must justify an independent architecture by incremental economic or quality benefit over FineCode. Investigate mini-swe-agent and Freehand primarily, retain Pi + Switchyard as a composed alternative. Stage is optional; fixed configurations are eligible controls or provisional alternatives only when they do not duplicate FineCode. No mandatory router, new routing algorithm, automatic multi-host dispatcher, unrelated candidates or paid inference. Reversible provisional selection is permitted, not a verified winner or waiver of the canonical rubric. If no incremental benefit is defensible, defer independent SWH adoption rather than duplicate FineCode.
+PR47 closed unmerged; branch preserved. No independent base selected.
