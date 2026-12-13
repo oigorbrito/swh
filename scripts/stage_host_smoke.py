@@ -4,6 +4,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 # Scripted provider, not a router. Only the original Switchyard chooses a target.
 calls=[]
 scenario_start=0
+concurrency_probe=False
+probe_calls=[]
+probe_lock=threading.Lock()
 # Freehand cannot set arbitrary headers on its local Chat API. The test-only relay
 # adds a per-invocation ID, never chooses a model or changes a request body.
 class SessionRelay(BaseHTTPRequestHandler):
@@ -28,6 +31,13 @@ host=os.environ["HOST_KIND"]
 class Mock(BaseHTTPRequestHandler):
     def do_POST(self):
         b=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if concurrency_probe:
+            model=b["model"]
+            marker=b["messages"][0]["content"]
+            with probe_lock: probe_calls.append((marker,model))
+            body=json.dumps({"id":"probe","object":"chat.completion","created":1700000000,"model":model,"choices":[{"index":0,"message":{"role":"assistant","content":"probe-ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":100,"completion_tokens":20,"total_tokens":120}}).encode()
+            self.send_response(200);self.send_header("Content-Type","application/json");self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
+            return
         model=b["model"]; calls.append({"model":model,"messages":b.get("messages"),"stream":b.get("stream")})
         print("PHYSICAL",json.dumps(calls[-1]),flush=True)
         n=len(calls)-scenario_start
@@ -140,6 +150,30 @@ try:
     assert stats["total_tokens"]["total"]==720
     assert stats["targets"]["cheap"]["calls"]==3 and stats["targets"]["strong"]["calls"]==3
     assert stats["classifier"]["total_requests"]==0
+    # Independent protocol-level control: interleave two sessions on the same live server.
+    # A must retain its capable tier while B remains cheap. No host concurrency claim.
+    concurrency_probe=True
+    from concurrent.futures import ThreadPoolExecutor
+    def probe(sid, marker, signal=None):
+        messages=[{"role":"user","content":marker}]
+        if signal is not None:
+            messages.extend([{"role":"assistant","content":"","tool_calls":[{"id":"probe-tool","type":"function","function":{"name":"bash","arguments":json.dumps({"command":"printf recovered > probe.txt"})}}]},{"role":"tool","tool_call_id":"probe-tool","content":signal}])
+        req=urllib.request.Request(url+"/chat/completions",data=json.dumps({"model":"swh-stage","messages":messages,"stream":False}).encode(),headers={"Content-Type":"application/json","x-switchyard-session-id":sid})
+        with urllib.request.urlopen(req,timeout=20) as response: json.load(response)
+    probe("probe-A","A-start")
+    probe("probe-A","A-critical","fatal runtime error: out of memory")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for i in range(1,4):
+            a=pool.submit(probe,"probe-A",f"A-{i}","recovered")
+            b=pool.submit(probe,"probe-B",f"B-{i}","recovered")
+            a.result();b.result()
+    expected={"A-start":"mock/cheap","A-critical":"mock/strong","A-1":"mock/strong","A-2":"mock/strong","A-3":"mock/cheap",**{f"B-{i}":"mock/cheap" for i in range(1,4)}}
+    assert len(probe_calls)==8 and dict(probe_calls)==expected,probe_calls
+    final_stats=json.loads(urllib.request.urlopen(url+"/stats").read())
+    assert final_stats["total_requests"]==14 and final_stats["total_errors"]==0,final_stats
+    assert final_stats["total_tokens"]["total"]==1680,final_stats
+    assert final_stats["targets"]["cheap"]["calls"]==8 and final_stats["targets"]["strong"]["calls"]==6,final_stats
+    print("PASS B3a: concurrent protocol isolation and aggregate token reconciliation",flush=True)
     print("PASS B2: recovery hold, return, fresh session, physical attribution and token reconciliation",flush=True)
 finally:
     server.terminate();server.wait(timeout=10);mock.shutdown()
