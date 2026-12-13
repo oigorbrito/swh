@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/stage-host-smoke.yml'
       - 'scripts/stage_host_smoke.py'
+      - 'scripts/stage-mini-constraints.txt'
   workflow_dispatch:
 permissions:
   contents: read
