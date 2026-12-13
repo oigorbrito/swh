@@ -1,0 +1,40 @@
+name: pi-direct-fixed-smoke
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pi-direct-fixed-smoke.yml'
+      - 'scripts/pi_direct_fixed_smoke.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build pinned original Pi only
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/build/pi"
+          git init "$RUNNER_TEMP/pi"
+          git -C "$RUNNER_TEMP/pi" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags https://github.com/earendil-works/pi.git fa1dfe54714cb1f59a5d53d2fc84cbf3d9735e00
+          test "$(git -C "$RUNNER_TEMP/pi" rev-parse FETCH_HEAD)" = fa1dfe54714cb1f59a5d53d2fc84cbf3d9735e00
+          git -C "$RUNNER_TEMP/pi" archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/build/pi"
+          cp scripts/pi_direct_fixed_smoke.py "$RUNNER_TEMP/build/smoke.py"
+          cd "$RUNNER_TEMP/build"
+          cat > Dockerfile <<'EOF'
+          FROM node:22-trixie@sha256:d09116e794549cf944cff440eefab7edd3bc111ee53ecc9cca27dafdc22ad534
+          RUN apt-get update && apt-get install -y python3 && rm -rf /var/lib/apt/lists/*
+          COPY pi/ /pi/
+          WORKDIR /pi
+          RUN npm ci --ignore-scripts && npm run hydrate:model-data && npm run check:model-data
+          RUN --network=none npm run build:offline
+          COPY smoke.py /smoke.py
+          EOF
+          docker build --pull -t swh-pi-fixed .
+          docker image inspect swh-pi-fixed --format '{{.Id}}'
+      - name: Run direct fixed host without external network
+        run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --pids-limit 1024 swh-pi-fixed python3 /smoke.py
