@@ -1,0 +1,33 @@
+# SWH — single active status and evidence index
+
+Updated 2026-12-13. Supersedes historical shortlists and next-step instructions. Owner-selected Switchyard Stage; three alternative hosts; no qualified winner. Historical documents remain at original paths for citation stability. Pi-only research transferred in FineCode PR 383 (merge pending verification).
+
+## Decision evidence
+
+| Host + Stage | Direct economic benchmark | Technical evidence | Next gate |
+|---|---|---|---|
+| Pi | Not located | Upstream integration example (Composite, not automatically Stage); Pi 1.10.0 64 offline tests across 11 suites | Verify original Stage path and compatibility |
+| mini-swe-agent | Not located | Static integration evidence only | Verify original Stage path, state and tool protocol |
+| Freehand | Not located | 210 original provider tests; no verified Switchyard integration | Verify original supported proxy/transport and state |
+
+Switchyard pinned f4ecad910e0a6889870ae638f1f7964566729d65: 121 original native server tests PASS (run 48715958039, job 149750421492), plus earlier libsy evidence. Pi provider 29 tests run 49066249302 and native routing 35 tests run 49123438319; Freehand 210 tests run 49064493356. These are simulated contract checks, not benchmark quality or complete host integration.
+
+## Quantitative reference (not transferable to three hosts)
+
+DeepSWE v1.1, Codex CLI, 113 tasks x 3 attempts. Strong fixed 245/339; cheap fixed 212/339; Stage 247/339, recorded spend ratio .774, CPA saving 23.23%, delta +0.59 pp. Composite 245/339, CPA saving 28.70%; Plan/Execute 235/339, CPA saving 81.34%, delta -2.95 pp. Stage and Composite paired quality unknown. Plan/Execute cannot pass the clustered percentile-bootstrap gate for that campaign given published totals, not universal failure. All costs estimated, incomplete all-in accounting. Source [ECONOMIC-EVIDENCE](ECONOMIC-EVIDENCE.md) and [CLUSTERED-QUALITY-IDENTIFICATION](CLUSTERED-QUALITY-IDENTIFICATION.md). No scores transferred to Pi, mini-swe-agent or Freehand.
+
+Historical host evidence: [nine-arm](FIXED-HARNESS-NINE-ARM.md), [sensitivity](FIXED-HARNESS-SENSITIVITY.md), [provider controls](HARNESS-PROVIDER-CONTROLS.md), [native contracts](NATIVE-HARNESS-CONTRACTS.md), [Jev interaction](JEV-HARNESS-INTERACTION.md), [Jev E25](JEV-NATIVE-E25.md). These are distinct policies and workloads, not Stage results. Independent research branch [parecer](https://github.com/oigorbrito/swh/tree/research/parecer-independente-2026-12-12) remains historical evidence on fixed/effort controls, not independently reproduced. Oh My Pi excluded by owner. Other router and host candidates archived from active scope, not declared technically invalid.
+
+## Active gates in order
+
+1. Pin exact source and original Stage policy; verify supported interfaces for all three hosts. No custom routing algorithm.
+2. Offline end-to-end integration smoke per host with simulated provider: cheap-first, escalation, context/tool integrity, retries, cost attribution, isolation, rollback. Distinguish unsupported paths from untested.
+3. Recover external direct Stage benchmarks or record absence; same model pool, task/verifier, effort and tariffs. No paid inference authorized. Compare cheap/strong fixed and higher effort, and all-in CPA.
+4. Apply [SCORING](SCORING.md): 35 economy, 25 quality, 15 adoption, 10 maintenance, 10 routing, 5 operational; paired quality lower bound >= -3 pp. No invented missing scores or winner.
+5. Adoption and handoff only after appropriate evidence. No production or paid activity.
+
+## Document map
+
+Active: STATUS, SPEC, AGENTS, README, ARCHITECTURE, SELECTION, SCORING, TESTING, SCOPE-HANDOFF. Historical: all other evidence and candidate registries at original paths, with original dates and provenance; their proposed next steps are superseded. Governance MATURITY, RELEASE, SOURCES and policy remain applicable. Workflows kept for reproducibility; no new runs of unrelated candidate audits as active research. Pi-only workflows retired only after FineCode transfer verified. No branch deletion or history rewrite.
+
+Canonical verification: python scripts/harness.py and python -m unittest discover -s tests -v.

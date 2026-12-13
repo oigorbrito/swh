@@ -1,27 +1,14 @@
 # Architecture
 
-**STATUS: PROVISIONAL**
+**STATUS: PROVISIONAL — owner-selected router, host unresolved**
 
-## Purpose
+Observed boundary: repository governance and research; no integrated product runtime verified.
 
-Select and adopt an existing complete agent execution architecture based on technical and economic evidence; fixed harnesses, external routers, native routing, cascades and hybrids are equally eligible.
+Target alternatives: Pi OR mini-swe-agent OR Freehand → NVIDIA Switchyard Stage → economical model preferred, strong model escalation as warranted by original policy. Verify policy semantics and transport rather than assume that Composite or Plan/Execute implements this target. Each host evaluated independently. Fixed policies are controls. No multi-host dispatcher.
 
-## Observed system boundary
+Preserve original upstream behavior, isolate tests without credentials, account for context, cache, retries, failures and all calls. No paid inference or training. Historical decision 2026-12-10 deferred selection; superseded by owner scope 2026-12-13.
 
-Only the repository template and selection documentation exist. No routing runtime, adapter, provider or harness has been selected.
 
-## Components, external interfaces, data flow and trust boundaries
+## Active scope — owner decision 2026-12-13
 
-No product components or interfaces established. Candidate repositories are external evaluation subjects, not runtime dependencies.
-
-## Invariants
-
-- Documentation must not claim components or controls that do not exist.
-- Architecture changes affecting interfaces, trust boundaries, build/release behavior or dependencies must update this document.
-- No architecture or stack is preferred in advance.
-- Preserve original upstream behavior before considering modifications.
-- No paid inference or training without explicit authorization.
-
-## Decision log
-
-2026-12-10: defer architecture selection until comparative evidence is reviewed. SWH is independent of RMH; no automatic code import.
+SWH adopts NVIDIA Switchyard Stage as the selected router direction and evaluates exactly three alternative hosts: Pi, mini-swe-agent and Microsoft Freehand. These are separate architectures, not simultaneous agents or an automatic harness selector. Prefer the economical model with escalation to the strong model. Verify actual upstream Stage policy identity; Composite and Plan/Execute are not interchangeable. No host winner established. Fixed models and increased effort remain controls. Pi-only configurations, Virtual Models and native Jev research belong to FineCode (https://github.com/oigorbrito/FineCode/pull/383); retain Pi evidence needed for SWH integration. No further unrelated candidate discovery. Historical records are provenance, not active instructions. This decision supersedes earlier open-ended selection scope; scoring weights, quality gate and spending restrictions remain unchanged. See [active status](docs/STATUS.md) from repository root.
