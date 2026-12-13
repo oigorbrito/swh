@@ -43,3 +43,7 @@ B3b PASS run 49143984630 and B3c PASS run 49144757314 (PRs 42 and 43 merged). Pr
 ## Economic decision boundary
 
 [Five Stage benchmark contrasts](STAGE-ECONOMIC-DECISION-BOUNDARY.md): point CPA saving against strong in all five, premium against cheap in all five, negative cost-matched mixture excess in one. No transfer to selected hosts or paired quality qualification. C1 merged PR44; C2 UNKNOWN_EXTERNAL. No winner.
+
+## Current owner decision and provisional adoption
+
+Stage optional; provisional Pi fixed economical selected for adoption preparation only. See [PROVISIONAL-BASE.md](PROVISIONAL-BASE.md). Historical router-required statements are superseded. No verified winner or paid inference.
