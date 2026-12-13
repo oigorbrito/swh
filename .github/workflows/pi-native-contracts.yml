@@ -24,10 +24,11 @@ jobs:
         run: |
           set -euo pipefail
           cat > "$RUNNER_TEMP/Dockerfile" <<'EOF'
-          FROM node:22-bookworm
+          FROM node:22-bookworm@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
           WORKDIR /candidate
           COPY . .
           RUN node --version && npm --version && npm ci --ignore-scripts
+          RUN npm run hydrate:model-data && npm run check:model-data
           ENV HOME=/tmp/pi-home
           WORKDIR /candidate/packages/ai
           CMD ["../../node_modules/.bin/vitest","run","--reporter=verbose","test/transform-messages-cross-model-thinking.test.ts","test/transform-messages-copilot-openai-to-anthropic.test.ts","test/openai-responses-tool-call-replay.test.ts","test/openai-completions-retry.test.ts","test/google-shared-gemini3-unsigned-tool-call.test.ts","test/google-shared-retry.test.ts","test/openai-responses-usage-limit.test.ts"]
