@@ -1,0 +1,42 @@
+name: stage-common-transport
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/stage-common-transport.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Fetch pinned Switchyard
+        run: |
+          set -euo pipefail
+          sha=f4ecad910e0a6889870ae638f1f7964566729d65
+          git init "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" -c core.hooksPath=/dev/null fetch --depth=1 --no-tags https://github.com/NVIDIA-NeMo/Switchyard.git "$sha"
+          test "$(git -C "$RUNNER_TEMP/upstream" rev-parse FETCH_HEAD)" = "$sha"
+          mkdir "$RUNNER_TEMP/source"
+          git -C "$RUNNER_TEMP/upstream" archive "$sha" | tar -x -C "$RUNNER_TEMP/source"
+      - name: Build original server test binary
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/Dockerfile" <<'EOF'
+          FROM rust:latest@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2
+          WORKDIR /candidate
+          COPY . .
+          RUN cargo test -p switchyard-server --locked --test server --no-run
+          EOF
+          docker build --pull -f "$RUNNER_TEMP/Dockerfile" -t swh-stage-contracts "$RUNNER_TEMP/source"
+          docker image inspect swh-stage-contracts --format '{{.Id}}'
+      - name: Run original Stage and transport contracts offline
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges --pids-limit 1024 swh-stage-contracts bash -ec '
+            for test in stage_route_escalates_on_a_signal_in_the_conversation stage_checks_estimated_switch_cost_using_the_server_pricing_file stage_route_honors_anthropic_tool_result_errors stage_router_uses_configured_tool_semantics responses_continuations_preserve_state_ownership all_inbound_formats_run_libsy_and_return_the_caller_format streamed_response_model_names_the_served_model_not_the_route unavailable_target_fails_over_across_endpoints_and_stops_when_exhausted; do
+              out=$(cargo test -p switchyard-server --locked --offline --test server "$test" -- --exact --nocapture 2>&1) || { printf "%s\n" "$out"; exit 1; }
+              printf "%s\n" "$out"
+              grep -F "1 passed; 0 failed" <<< "$out"
+            done'

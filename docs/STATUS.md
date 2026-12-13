@@ -16,7 +16,7 @@ Switchyard pinned f4ecad910e0a6889870ae638f1f7964566729d65: 121 original native 
 
 DeepSWE v1.1, Codex CLI, 113 tasks x 3 attempts. Strong fixed 245/339; cheap fixed 212/339; Stage 247/339, recorded spend ratio .774, CPA saving 23.23%, delta +0.59 pp. Composite 245/339, CPA saving 28.70%; Plan/Execute 235/339, CPA saving 81.34%, delta -2.95 pp. Stage and Composite paired quality unknown. Plan/Execute cannot pass the clustered percentile-bootstrap gate for that campaign given published totals, not universal failure. All costs estimated, incomplete all-in accounting. Source [ECONOMIC-EVIDENCE](ECONOMIC-EVIDENCE.md) and [CLUSTERED-QUALITY-IDENTIFICATION](CLUSTERED-QUALITY-IDENTIFICATION.md). No scores transferred to Pi, mini-swe-agent or Freehand.
 
-Historical host evidence: [nine-arm](FIXED-HARNESS-NINE-ARM.md), [sensitivity](FIXED-HARNESS-SENSITIVITY.md), [provider controls](HARNESS-PROVIDER-CONTROLS.md), [native contracts](NATIVE-HARNESS-CONTRACTS.md), [Jev interaction](JEV-HARNESS-INTERACTION.md), [Jev E25](JEV-NATIVE-E25.md). These are distinct policies and workloads, not Stage results. Independent research branch [parecer](https://github.com/oigorbrito/swh/tree/research/parecer-independente-2026-12-12) remains historical evidence on fixed/effort controls, not independently reproduced. Oh My Pi excluded by owner. Other router and host candidates archived from active scope, not declared technically invalid.
+Historical host evidence: [nine-arm](FIXED-HARNESS-NINE-ARM.md), [sensitivity](FIXED-HARNESS-SENSITIVITY.md), [provider controls](HARNESS-PROVIDER-CONTROLS.md), [native contracts](NATIVE-HARNESS-CONTRACTS.md), [Jev interaction](JEV-HARNESS-INTERACTION.md), [Jev E25](JEV-NATIVE-E25.md). These are distinct policies and workloads, not Stage results. Independent research [parecer](../research/parecer-independente-2026-12-12/README.md) remains historical evidence on fixed/effort controls, not independently reproduced. Oh My Pi excluded by owner. Other router and host candidates archived from active scope, not declared technically invalid.
 
 ## Active gates in order
 
@@ -31,3 +31,7 @@ Historical host evidence: [nine-arm](FIXED-HARNESS-NINE-ARM.md), [sensitivity](F
 Active: STATUS, SPEC, AGENTS, README, ARCHITECTURE, SELECTION, SCORING, TESTING, SCOPE-HANDOFF. Historical: all other evidence and candidate registries at original paths, with original dates and provenance; their proposed next steps are superseded. Governance MATURITY, RELEASE, SOURCES and policy remain applicable. Workflows kept for reproducibility; no new runs of unrelated candidate audits as active research. Pi-only workflows retired only after FineCode transfer verified. No branch deletion or history rewrite.
 
 Canonical verification: python scripts/harness.py and python -m unittest discover -s tests -v.
+
+## Current integration qualification
+
+[Common transport qualification](STAGE-COMMON-TRANSPORT.md): original server reference, 12-arm design, static host interfaces and scoped original test workflow. Actual host integration pending.
