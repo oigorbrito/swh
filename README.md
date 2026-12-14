@@ -1,6 +1,6 @@
 # SWH — economical harness adoption
 
-Independent harness screening: CodeAF, mini-swe-agent, Microsoft Freehand and OpenHands SDK; candidate count open. Switchyard Stage is optional and adoption deferred. FineCode is outside SWH metrics. SWH adoption is unresolved. Offline Stage integration contracts are verified; economic qualification and product adoption are unresolved.
+SWH selects existing task execution architectures through mechanisms-first scientific and quantitative evaluation. No candidate or topology has been selected. Offline Stage integration evidence is retained, not a requirement for adoption.
 
 Start at [STATUS](docs/STATUS.md), then [SPEC](SPEC.md), [architecture](docs/ARCHITECTURE.md), [selection](docs/SELECTION.md) and [scoring](docs/SCORING.md). Pi-only research belongs to [FineCode](https://github.com/oigorbrito/FineCode/pull/383).
 
@@ -16,7 +16,7 @@ No paid inference, training or deployment without explicit authorization. See SE
 
 ## Active scope — owner decision 2026-12-13
 
-Owner clarification 2026-12-13 (supersedes earlier scope decisions): FineCode is a Pi fork and is outside SWH metrics, candidate ranking, required comparisons and completion gates. Pi-native optimization belongs exclusively to FineCode. Published upstream Pi results may be retained as scientific context, never as FineCode proxies. SWH independently selects economical, model/provider-agnostic task execution architectures under the unchanged canonical rubric. Candidate count is open to evidence-first screening; CodeAF, Freehand, OpenHands SDK and mini-swe-agent are active screening paths; OpenCode and Cline secondary. Oh My Pi excluded; avoid redundant Pi forks. Evaluate original fixed-model and native routing configurations before optional external routing. Stage is deferred for adoption, not mandatory; original Pi + Stage technical evidence remains available as an optional composed path, not a FineCode comparison. No new router, automatic harness dispatcher, paid inference, training or deployment. Provisional reversible selection may be justified by evidence; verified winner requires canonical gates. Defer adoption if evidence is insufficient.
+The single authoritative active scope is [SPEC.md](SPEC.md). Follow the mechanisms-first [selection protocol](docs/SELECTION.md) and [current status](docs/STATUS.md).
 
 ## Basic usage
 
