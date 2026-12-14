@@ -1,18 +1,11 @@
 # Architecture
 
-**STATUS: EXPLORATION — independent value versus FineCode**
+**STATUS: EXPLORATION — harness-first selection**
 
 Observed boundary: repository governance, research and offline Stage integration contracts; no adopted product runtime.
 
-Candidate paths: mini-swe-agent or Freehand with optional Stage; Pi + Stage retained as a composed alternative. FineCode Pi-only is the baseline, not an SWH runtime. No dispatcher.
+The SWH selects the smallest sustainable, provider- and model-agnostic task execution architecture that achieves strong verified task quality and low all-in cost per correctly resolved task. Prefer an original standalone harness and its existing configuration, role selection and escalation; add an existing external router only when matched evidence establishes incremental benefit after engineering and operating costs. No new router, automatic multi-harness dispatcher, redundant platform or paid inference, training or deployment. FineCode is outside SWH selection, scoring, controls and completion criteria; original Pi may appear solely as published scientific evidence. Oh My Pi is excluded. OpenHands and Cline are platforms, excluded from direct selection; a separable original execution component may only re-enter on concrete evidence of suitability. CodeAF senior-dev, mini-swe-agent and Freehand core are the focused shortlist, not ranked winners. OpenCode is secondary only on discriminating evidence. Stage is deferred; other routers are historical or conditional evidence, not mandatory work. Candidate count is open only when evidence could change the decision. Preserve docs/SCORING.md unchanged.
 
 Preserve original upstream behavior, isolate tests without credentials, account for context, cache, retries, failures and all calls. No paid inference or training. Historical decision 2026-12-10 deferred selection; superseded by owner scope 2026-12-13.
 
-
-## Active scope — owner decision 2026-12-13
-
-Owner clarification 2026-12-13: FineCode owns Pi-only adoption and native Pi optimization and is the external comparison baseline. SWH must justify an independent architecture by incremental economic or quality benefit over FineCode. Investigate mini-swe-agent and Freehand primarily, retain Pi + Switchyard as a composed alternative. Stage is optional; fixed configurations are eligible controls or provisional alternatives only when they do not duplicate FineCode. No mandatory router, new routing algorithm, automatic multi-host dispatcher, unrelated candidates or paid inference. Reversible provisional selection is permitted, not a verified winner or waiver of the canonical rubric. If no incremental benefit is defensible, defer independent SWH adoption rather than duplicate FineCode.
-
-## Owner clarification — 2026-12-13, expanded screening
-
-FineCode is a Pi fork and owns Pi-native optimization. The owner reopened the number of independent harness candidates, subject to evidence-first screening for incremental benefit over FineCode; avoid redundant Pi forks and keep Oh My Pi excluded. Evaluate original harnesses before optional external routing. CodeAF and OpenHands SDK are screening candidates, not adopted architectures. No automatic dispatcher, new router, paid inference, training or deployment. SCORING remains unchanged. See [router necessity audit](ROUTER-NECESSITY-CODEAF.md).
+See [decision register](DECISION-REGISTER.md). No architecture is selected; the simplest original configuration meeting the evidence gates is preferred.

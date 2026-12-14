@@ -1,6 +1,6 @@
 # Candidate evidence — 2026-12-10
 
-Remote GitHub API observations; not independent execution. All four remain eligible.
+Remote GitHub API observations; not independent execution. Historical router inventory; not the active candidate registry. See [decision register](DECISION-REGISTER.md).
 
 | Candidate | Pinned commit | Source scope | Files | Bytes |
 |---|---|---|---:|---:|
