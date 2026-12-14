@@ -2,7 +2,7 @@
 
 ## Goal
 
-Compare independent alternatives with FineCode as reference; preserve matched fixed controls and optional Stage. No new router or unrelated candidate discovery. See [STATUS.md](STATUS.md).
+Compare evidence-qualified architectures using matched fixed-model controls within eligible harnesses. FineCode is excluded from metrics. Stage optional; candidate discovery open within scope. No new router. See [STATUS.md](STATUS.md).
 
 ## Gates
 
@@ -27,8 +27,5 @@ Apply [DISCRIMINATORY-EVALUATION.md](DISCRIMINATORY-EVALUATION.md) before expand
 
 ## Active scope — owner decision 2026-12-13
 
-Owner clarification 2026-12-13: FineCode owns Pi-only adoption and native Pi optimization and is the external comparison baseline. SWH must justify an independent architecture by incremental economic or quality benefit over FineCode. Investigate mini-swe-agent and Freehand primarily, retain Pi + Switchyard as a composed alternative. Stage is optional; fixed configurations are eligible controls or provisional alternatives only when they do not duplicate FineCode. No mandatory router, new routing algorithm, automatic multi-host dispatcher, unrelated candidates or paid inference. Reversible provisional selection is permitted, not a verified winner or waiver of the canonical rubric. If no incremental benefit is defensible, defer independent SWH adoption rather than duplicate FineCode.
+Owner clarification 2026-12-13 (supersedes earlier scope decisions): FineCode is a Pi fork and is outside SWH metrics, candidate ranking, required comparisons and completion gates. Pi-native optimization belongs exclusively to FineCode. Published upstream Pi results may be retained as scientific context, never as FineCode proxies. SWH independently selects economical, model/provider-agnostic task execution architectures under the unchanged canonical rubric. Candidate count is open to evidence-first screening; CodeAF, Freehand, OpenHands SDK and mini-swe-agent are active screening paths; OpenCode and Cline secondary. Oh My Pi excluded; avoid redundant Pi forks. Evaluate original fixed-model and native routing configurations before optional external routing. Stage is deferred for adoption, not mandatory; original Pi + Stage technical evidence remains available as an optional composed path, not a FineCode comparison. No new router, automatic harness dispatcher, paid inference, training or deployment. Provisional reversible selection may be justified by evidence; verified winner requires canonical gates. Defer adoption if evidence is insufficient.
 
-## Owner clarification — 2026-12-13, expanded screening
-
-FineCode is a Pi fork and owns Pi-native optimization. The owner reopened the number of independent harness candidates, subject to evidence-first screening for incremental benefit over FineCode; avoid redundant Pi forks and keep Oh My Pi excluded. Evaluate original harnesses before optional external routing. CodeAF and OpenHands SDK are screening candidates, not adopted architectures. No automatic dispatcher, new router, paid inference, training or deployment. SCORING remains unchanged. See [router necessity audit](ROUTER-NECESSITY-CODEAF.md).
