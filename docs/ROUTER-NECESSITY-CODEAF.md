@@ -1,6 +1,6 @@
 # Router necessity and CodeAF screening — 2026-12-13
 
-Decision: defer external router adoption; retain Stage as an optional technically qualified candidate. FineCode is a Pi fork, not a measured benchmark arm. No verified winner. No new inference, training or deployment.
+Decision: defer external router adoption; retain Stage as an optional technically qualified candidate. FineCode is outside selection and scoring; original Pi is published scientific evidence only. No verified winner. No new inference, training or deployment.
 
 ## CodeAF evidence audit
 
@@ -23,9 +23,9 @@ Published report claims CodeAF CPA $0.399 and Pi 2.4x that figure, incompatible 
 
 Existing Stage economic boundary: five of five point CPA savings versus strong fixed; zero of five versus cheap fixed; four of five positive excess quality over theoretical cost-matched fixed mixture. No paired quality proof. Do not require Stage to beat cheap CPA when cheap quality fails an appropriate quality constraint. Compare feasible alternatives at matched quality, with all classification, retry, cache and routing costs. Use original fixed cheap, cheap higher effort, strong fixed and native routing as controls before external Stage. Native Pi optimization belongs to FineCode; no Pi-only implementation in SWH. External routing merits adoption only with defensible incremental evidence and explicit maintenance tradeoff; otherwise defer. No additional synthetic tests solely to increase counts.
 
-Freehand pinned docs/config.md explicitly excludes custom model request headers: https://github.com/microsoft/FreeHand/blob/67a968330f376e5b3791e2778caf27cd908c5781/docs/config.md . No permanent relay adoption. OpenHands SDK original interfaces Python, TypeScript and REST: https://github.com/OpenHands/software-agent-sdk . Screening only.
+Freehand pinned docs/config.md explicitly excludes custom model request headers: https://github.com/microsoft/FreeHand/blob/67a968330f376e5b3791e2778caf27cd908c5781/docs/config.md . No permanent relay adoption. OpenHands SDK original interfaces Python, TypeScript and REST: https://github.com/OpenHands/software-agent-sdk . Historical screening only; OpenHands platform is not a direct candidate.
 
-Next evidence: reconcile per-task cost columns against aggregate accounting and metering, recover paired Terminal-Bench comparison, identify tested FineCode configuration. No paid run authorized. Branch deletion still unavailable through current connector.
+Next evidence: reconcile per-task cost columns against aggregate accounting and metering, recover paired Terminal-Bench comparison if available, and audit the original senior-dev execution boundary. No paid run authorized. Branch deletion still unavailable through current connector.
 
 ## Follow-up: external meter and accounting reconciliation
 
