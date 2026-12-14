@@ -2,9 +2,16 @@
 
 ## Goal
 
-Compare evidence-qualified architectures using matched fixed-model controls within eligible harnesses. FineCode is excluded from metrics. Stage optional; candidate discovery open within scope. No new router. See [STATUS.md](STATUS.md).
+Determine which mechanisms work before deciding which implementation to adopt. The unit is the verified task execution architecture. See [SPEC.md](../SPEC.md) for scope and [SCORING.md](SCORING.md) for the unchanged official rubric.
 
-## Gates
+## Stage 0 — mechanism evidence gate (before candidate selection)
+
+1. Inventory existing studies and repository evidence first; deduplicate by source revision, benchmark/task IDs, model pool, effort, tariffs, policy identity and verifier. Link the original evidence rather than copying numbers into new reports. Record gaps, contradictory measurements and prior dispositions; reopen only for new discriminating evidence.
+2. Compare mechanisms using the contrast matrix and economic table in [ARCHITECTURE-COMPARISON.md](ARCHITECTURE-COMPARISON.md). Search scientific evidence for unfilled contrasts; distinguish theory, replay, simulated execution, actual verified execution and independent replication. No arbitrary model or project leaderboard is the research objective.
+3. Produce a mechanism-by-workload evidence matrix: hypothesis, matched control, sample size, quality and paired uncertainty, CPA, time per solution, incremental cost/time, overhead, assumptions, evidence type, decision and reopening condition. Use Pareto screening and quality eligibility; do not equate missing evidence with failure. Compare adaptive changes to fixed, equal-budget and random controls where available.
+4. State which mechanisms are supported, contradicted or unresolved, and under which conditions; distinguish causal evidence from screening. Only then map supported or materially testable mechanisms to existing implementations. Candidate-specific engineering must close an identified decision gap, not accumulate tests. No automatic requirement to use an external router or several harnesses.
+
+## Stage 1 — implementation gates
 
 1. Pin upstream commits and inventory source, dependencies, assets and licenses.
 2. Measure physical LOC and code-only LOC separately, by runtime, test, research and tooling scope. Report dependency closure, integration surface and required modifications; do not equate bytes with LOC.
@@ -27,5 +34,5 @@ Apply [DISCRIMINATORY-EVALUATION.md](DISCRIMINATORY-EVALUATION.md) before expand
 
 ## Active scope — owner decision 2026-12-13
 
-Owner clarification 2026-12-13 (supersedes earlier scope decisions): FineCode is a Pi fork and is outside SWH metrics, candidate ranking, required comparisons and completion gates. Pi-native optimization belongs exclusively to FineCode. Published upstream Pi results may be retained as scientific context, never as FineCode proxies. SWH independently selects economical, model/provider-agnostic task execution architectures under the unchanged canonical rubric. Candidate count is open to evidence-first screening; CodeAF, Freehand, OpenHands SDK and mini-swe-agent are active screening paths; OpenCode and Cline secondary. Oh My Pi excluded; avoid redundant Pi forks. Evaluate original fixed-model and native routing configurations before optional external routing. Stage is deferred for adoption, not mandatory; original Pi + Stage technical evidence remains available as an optional composed path, not a FineCode comparison. No new router, automatic harness dispatcher, paid inference, training or deployment. Provisional reversible selection may be justified by evidence; verified winner requires canonical gates. Defer adoption if evidence is insufficient.
+Active scope is defined only in [SPEC.md](../SPEC.md); follow the mechanisms-first procedure in [SELECTION.md](SELECTION.md) and the evidence in [ARCHITECTURE-COMPARISON.md](ARCHITECTURE-COMPARISON.md).
 
